@@ -1,1 +1,397 @@
 @import 'tailwindcss';
+
+/*
+ * Tema da ITEP Jr. Os tokens abaixo viram classes do Tailwind: --color-petrol-900 -> bg-petrol-900,
+ * text-petrol-900...; --font-display -> font-display; --animate-marquee -> animate-marquee.
+ * Cores, fontes e espaçamentos da marca mudam aqui, nunca direto nos componentes.
+ */
+@theme {
+  /* Títulos: League Gothic (Portfólio de Serviços e posts da ITEP). Texto: Montserrat. */
+  --font-display: 'League Gothic', 'Oswald', 'Arial Narrow', ui-sans-serif, sans-serif;
+  --font-sans: 'Montserrat Variable', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+
+  /*
+   * Padrão Cromático do Manual de Identidade Visual (pág. 7), valores RGB declarados:
+   * #29A3C9 (claro), #177EAE (chapado), #0C6F9B (médio) e #0C3F51 (escuro). Os demais tons derivam deles.
+   */
+  --color-petrol-950: #061e27;
+  --color-petrol-900: #0c3f51; /* oficial */
+  --color-petrol-800: #0f4c61;
+  --color-petrol-700: #135a72;
+
+  /* Azuis da marca (400/500 só decoração ou texto grande; 700/800 são os acessíveis para texto pequeno) */
+  --color-azul-800: #0a5d80;
+  --color-azul-700: #0c6f9b; /* oficial */
+  --color-azul-600: #177eae; /* oficial */
+  --color-azul-500: #1f91bc;
+  --color-azul-400: #29a3c9; /* oficial */
+
+  /* Tons claros (faixas "PARA EMPRESAS QUE" e caixas de destaque do portfólio) */
+  --color-sky-300: #8fcde1;
+  --color-sky-200: #bfe5ef;
+  --color-sky-100: #ddf0f6;
+  --color-sky-50: #eef7fa;
+
+  /* Cinzas oficiais do manual (#7E8081, #8F9194, #939391) e o cinza de fundo do portfólio */
+  --color-cinza-500: #7e8081;
+  --color-cinza-400: #8f9194;
+  --color-cinza-300: #939391;
+  --color-paper: #eef0f2;
+
+  /* Texto e linhas (derivados do petróleo, todos AA sobre branco) */
+  --color-ink-700: #24414d;
+  --color-ink-600: #3b5560;
+  --color-ink-500: #546b75;
+  --color-mist-300: #a7c3cd;
+  --color-mist-400: #8eabb6;
+  --color-line: #dce7eb;
+  --color-alert: #b53a0a;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 48s) linear infinite;
+  --animate-bob: bob 2.4s var(--ease-in-out-quart) infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, 6px, 0);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --nav-h: 64px;
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: var(--color-petrol-900);
+    font-family: var(--font-sans);
+    /* League Gothic só tem o peso regular: nunca engrossar artificialmente */
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: var(--font-sans);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--nav-h) + 8px);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-azul-700);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-sky-300);
+  }
+
+  /* Toque no Android: sem o retângulo azul padrão; o foco visível continua valendo para teclado */
+  a,
+  button,
+  label,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--color-sky-200);
+    color: var(--color-petrol-900);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 40px);
+  }
+
+  /* Números e chamadas de impacto em League Gothic (como "18 ANOS", "+220" e "FOGUETE NÃO TEM RÉ" nos posts) */
+  .font-wide {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.005em;
+  }
+
+  /* Título de seção: League Gothic em caixa alta com a barra vertical dos posts ("| QUEM SOMOS") */
+  .display-2 {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 5.2vw, 72px);
+    line-height: 0.94;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+  }
+
+  .title-bar {
+    position: relative;
+    padding-left: 0.32em;
+  }
+
+  .title-bar::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.07em;
+    bottom: 0.13em;
+    width: 0.09em;
+    min-width: 4px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--color-azul-400), var(--color-azul-700));
+  }
+
+  .on-dark .title-bar::before {
+    background: linear-gradient(180deg, var(--color-sky-300), var(--color-azul-400));
+  }
+
+  /* Rótulos numéricos curtos (contadores, índices): Montserrat com algarismos tabulares */
+  .font-label {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  /* Degradê oficial do símbolo, na horizontal (manual pág. 7): claro → médio → escuro */
+  .bg-brand-gradient {
+    background-image: linear-gradient(90deg, #29a3c9 0%, #0c6f9b 48%, #0c3f51 100%);
+  }
+
+  /* Faixa de rótulo ("PARA EMPRESAS QUE:", "SERVIÇOS:"): a faixa do portfólio, com as pontas arredondadas
+     da linguagem atual dos posts (nada pontudo) */
+  .label-band {
+    border-radius: 9999px;
+  }
+
+  /* Faixa de título de serviço do portfólio: azul claro que some para a direita */
+  .fade-band {
+    background-image: linear-gradient(
+      90deg,
+      var(--color-sky-200) 0%,
+      rgb(221 240 246 / 0.7) 55%,
+      rgb(238 247 250 / 0) 100%
+    );
+  }
+
+  /* Geometria do Hero: logo, watermark e texto derivam das mesmas variáveis. */
+  .hero-geometry {
+    --logo-top: calc(var(--nav-h) + clamp(28px, 5.5svh, 60px));
+    --logo-h: min(clamp(64px, 17svh, 156px), 27vw);
+    --wm-size: min(clamp(56px, 20svh, 224px), 44vw);
+    /* Folga visível entre a base do foguete e o topo das letras */
+    --logo-gap: max(10px, calc(var(--logo-h) * 0.1));
+    --wm-top: calc(var(--logo-top) + var(--logo-h) + var(--logo-gap) - var(--wm-size) * 0.13);
+    --content-top: calc(var(--wm-top) + var(--wm-size) * 0.84 + clamp(16px, 3.4svh, 44px));
+    --tail: calc(var(--logo-top) + var(--logo-h));
+  }
+
+  /*
+   * Trilho e palco do Hero.
+   * O palco usa lvh (viewport com a barra do navegador recolhida): ao rolar no celular a barra some
+   * e um palco de 100svh deixaria uma faixa branca embaixo do céu. svh/lvh não mudam durante a
+   * rolagem (dvh muda e causa tranco), então o trilho fica estável. vh é a reserva para navegadores antigos.
+   */
+  .hero-track {
+    height: 205vh;
+    height: calc(100lvh + 105svh);
+  }
+
+  .hero-track[data-layout='compact'] {
+    height: 165vh;
+    height: calc(100lvh + 65svh);
+  }
+
+  .hero-stage {
+    height: 100vh;
+    height: 100lvh;
+  }
+
+  /*
+   * Celular: os números entram no fluxo da página logo depois do Hero, mas sobem por cima do fim do trilho
+   * (margem negativa de 70% da tela). Quando a cortina termina, eles já estão inteiros a 30% do topo: não existe
+   * tela branca entre a cortina e os números, e ainda resta quase uma tela de rolagem para lê-los antes de
+   * passarem pela barra. Até a revelação ficam invisíveis e sem toque.
+   */
+  .hero-proof-overlap {
+    margin-top: -70vh;
+    margin-top: -70svh;
+  }
+
+  /* Ancorado na área sempre visível (svh), não atrás da barra do navegador */
+  .hero-cue {
+    bottom: clamp(12px, 3svh, 28px);
+    bottom: calc(100lvh - 100svh + clamp(12px, 3svh, 28px));
+  }
+
+  /* Letras do logotipo sob o símbolo: altura 0,74 · wm-size, terminando onde terminava a linha de base do antigo watermark */
+  .hero-wordmark {
+    top: calc(var(--wm-top) + var(--wm-size) * 0.12);
+    height: calc(var(--wm-size) * 0.74);
+  }
+
+  .hero-title {
+    font-size: 40px;
+  }
+
+  .hero-lead {
+    font-size: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .hero-title {
+      font-size: clamp(38px, min(4.3vw, 7.6svh), 72px);
+    }
+
+    .hero-lead {
+      font-size: clamp(15px, min(1.3vw, 2.6svh), 19px);
+    }
+  }
+
+  /* Celulares estreitos (320 a 359px) */
+  @media (max-width: 359px) {
+    .hero-title {
+      font-size: 34px;
+    }
+
+    .hero-lead {
+      font-size: 15px;
+    }
+  }
+
+  /* Celulares baixos (iPhone SE, Android pequeno) e celular deitado: marca e watermark encolhem para os botões caberem na primeira tela */
+  @media (max-height: 700px) and (max-width: 767px), (max-height: 520px) {
+    .hero-geometry {
+      --logo-top: calc(var(--nav-h) + clamp(12px, 3svh, 28px));
+      --logo-h: min(clamp(48px, 13svh, 120px), 27vw);
+      --wm-size: min(clamp(44px, 11svh, 150px), 40vw);
+      --content-top: calc(var(--wm-top) + var(--wm-size) * 0.84 + clamp(10px, 2.4svh, 24px));
+    }
+  }
+
+  /* Celulares baixos em pé (iPhone SE, Android pequeno): título e texto um pouco menores para os botões caberem */
+  @media (max-height: 700px) and (max-width: 767px) and (min-height: 521px) {
+    .hero-title {
+      font-size: 32px;
+    }
+
+    .hero-lead {
+      font-size: 14.5px;
+    }
+  }
+
+  @media (max-height: 700px) and (max-width: 359px) and (min-height: 521px) {
+    .hero-title {
+      font-size: 30px;
+    }
+  }
+
+  /* Telas muito baixas: o atalho de rolar cairia sobre os botões */
+  @media (max-height: 600px) {
+    .hero-cue {
+      display: none;
+    }
+  }
+
+  @media (max-height: 520px) {
+    /* Celular deitado: o atalho de rolar sobreporia os botões; rolar continua sendo o gesto natural */
+    .hero-cue {
+      display: none;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 7.4svh, 34px);
+    }
+
+    .hero-lead {
+      font-size: 14px;
+    }
+  }
+
+  /* Rota pontilhada (post "Para onde sua empresa vai em 2027?"): trilhas de etapas e percursos */
+  .route-dots-x {
+    background-image: radial-gradient(circle, rgb(12 63 81 / 0.38) 1.4px, transparent 1.9px);
+    background-size: 9px 4px;
+    background-position: left center;
+    background-repeat: repeat-x;
+  }
+
+  .route-dots-y {
+    background-image: radial-gradient(circle, rgb(12 63 81 / 0.38) 1.4px, transparent 1.9px);
+    background-size: 4px 9px;
+    background-position: center top;
+    background-repeat: repeat-y;
+  }
+
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  /* Padrão de chevrons vazados da marca (substitui o quadriculado genérico) */
+  .itep-pattern-dark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpolygon points='28,14 39.4,33.9 33.6,33.9 28,24.1 22.4,33.9 16.5,33.9'/%3E%3Cpolygon points='88,66 99.4,85.9 93.6,85.9 88,76.1 82.4,85.9 76.5,85.9'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 120px 104px;
+  }
+
+  .itep-pattern-light {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%230c3f51' stroke-opacity='0.08' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpolygon points='28,14 39.4,33.9 33.6,33.9 28,24.1 22.4,33.9 16.5,33.9'/%3E%3Cpolygon points='88,66 99.4,85.9 93.6,85.9 88,76.1 82.4,85.9 76.5,85.9'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 120px 104px;
+  }
+}
