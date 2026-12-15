@@ -89,7 +89,8 @@
   "mensagensWhatsapp": {
     "padrao": "Olá, ITEP Jr.!",
     "diagnostico": "Olá, ITEP Jr.! Quero conversar sobre um diagnóstico gratuito.",
-    "flutuante": "Olá, ITEP Jr.! Vim pelo site e gostaria de conversar."
+    "flutuante": "Olá, ITEP Jr.! Vim pelo site e gostaria de conversar.",
+    "agendar": "Olá, ITEP Jr.! Quero agendar um diagnóstico gratuito."
   },
   "rodape": {
     "descricao": "Empresa Júnior da UFSM, vinculada à Engenharia de Produção, desde 2008.",
@@ -133,7 +134,9 @@
       "href": "/politica-de-privacidade"
     },
     "creditos": "Site desenvolvido pela CompAct Jr.",
-    "rotuloRede": "Rede social da ITEP Jr.: {rede}"
+    "rotuloRede": "Rede social da ITEP Jr.: {rede}",
+    "cidadeCep": "{cidade} - {estado}, CEP {cep}",
+    "direitos": "© {ano} {razaoSocial}. CNPJ {cnpj}."
   },
   "chamadaFinal": {
     "titulo": "Vamos descobrir o gargalo da sua empresa?",
@@ -149,7 +152,10 @@
     "falarWhatsapp": "Falar com a ITEP Jr. no WhatsApp",
     "rolarProxima": "Rolar para a próxima seção",
     "verResumo": "Ver resumo",
-    "fotoPendente": "Foto pendente: {especificacao}"
+    "fotoPendente": "Foto pendente: {especificacao}",
+    "pularConteudo": "Pular para o conteúdo",
+    "logoDe": "Logo {nome}",
+    "provisorio": "Conteúdo provisório"
   },
   "imagens": {
     "pessoaEquipe": {
@@ -181,7 +187,7 @@
         "ordem": 2,
         "icone": "camadas",
         "titulo": "Conhecer as soluções",
-        "texto": "Cinco frentes de consultoria e 19 serviços sob medida.",
+        "texto": "{solucoes} frentes de consultoria e {servicos} serviços sob medida.",
         "href": "/servicos"
       },
       {
@@ -190,7 +196,7 @@
         "icone": "whatsapp",
         "titulo": "Conversar no WhatsApp",
         "texto": "Fale direto com a equipe, de segunda a sexta.",
-        "href": "https://wa.me/5555997081902"
+        "href": "https://wa.me/{whatsapp}"
       }
     ]
   }

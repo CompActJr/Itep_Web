@@ -1,4 +1,4 @@
-import type { Case, Cliente, Gargalo, Material, Portfolio, Servico, Solucao } from './schemas'
+import type { Case, Cliente, Gargalo, Home, Material, Portfolio, Servico, Solucao } from './schemas'
 
 export interface ConteudoParaConferir {
   readonly solucoes: readonly Solucao[]
@@ -8,6 +8,7 @@ export interface ConteudoParaConferir {
   readonly clientes: readonly Cliente[]
   readonly materiais: readonly Material[]
   readonly portfolio: Portfolio
+  readonly home: Home
 }
 
 /**
@@ -57,6 +58,10 @@ export function conferirReferencias(conteudo: ConteudoParaConferir): string[] {
   }
   for (const slug of conteudo.portfolio.numeros.logos) {
     if (!clientes.has(slug)) falta('portfolio.json > numeros.logos', 'cliente', slug)
+  }
+  const metricas = new Set(conteudo.home.prova.metricas.map((metrica) => metrica.slug))
+  for (const slug of conteudo.portfolio.numeros.metricas) {
+    if (!metricas.has(slug)) falta('portfolio.json > numeros.metricas', 'métrica de home.json', slug)
   }
   for (const solucao of conteudo.solucoes) {
     if (!conteudo.servicos.some((servico) => servico.solucao === solucao.slug)) {

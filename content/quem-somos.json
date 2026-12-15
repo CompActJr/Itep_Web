@@ -80,9 +80,7 @@
         "texto": "Serviço 100% personalizado, inovador e tecnológico"
       }
     ],
-    "ocultarNaPagina": [
-      "nota"
-    ]
+    "ocultarNaPagina": ["nota"]
   },
   "valores": {
     "titulo": "Nossos valores",

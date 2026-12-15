@@ -92,7 +92,7 @@ export const siteSchema = documentoBase.extend({
     whatsapp: texto,
     processoSeletivo: z.object({ rotulo: texto, apoio: texto, href: texto }),
   }),
-  mensagensWhatsapp: z.object({ padrao: texto, diagnostico: texto, flutuante: texto }),
+  mensagensWhatsapp: z.object({ padrao: texto, diagnostico: texto, agendar: texto, flutuante: texto }),
   rodape: z.object({
     descricao: texto,
     colunaInstitucional: texto,
@@ -102,6 +102,10 @@ export const siteSchema = documentoBase.extend({
     privacidade: z.object({ rotulo: texto, href: texto }),
     creditos: texto,
     rotuloRede: texto,
+    /** Última linha do endereço: "{cidade} - {estado}, CEP {cep}". */
+    cidadeCep: texto,
+    /** "© {ano} {razaoSocial}. CNPJ {cnpj}." */
+    direitos: texto,
   }),
   chamadaFinal: z.object({
     titulo: texto,
@@ -119,9 +123,15 @@ export const siteSchema = documentoBase.extend({
     rolarProxima: texto,
     verResumo: texto,
     fotoPendente: texto,
+    pularConteudo: texto,
+    /** Selo das seções com `provisorio: true`. */
+    provisorio: texto,
+    /** Texto alternativo das logos de clientes: "Logo {nome}". */
+    logoDe: texto,
   }),
   imagens: z.object({ pessoaEquipe: imagemSchema }),
   naoEncontrada: z.object({ titulo: texto, apoio: texto, voltar: texto, verSolucoes: texto }),
+  /** Atalhos da página 404. `texto` e `href` aceitam {solucoes}, {servicos} e {whatsapp}. */
   atalhos: z.object({
     titulo: texto,
     itens: z.array(itemBase.extend({ icone: iconeAtalhoSchema, titulo: texto, texto: texto, href: texto })),
@@ -185,6 +195,11 @@ export const gargaloSchema = itemBase.extend({
   antes: texto,
   depois: texto,
   entregaveis: z.array(itemBase.extend({ icone: iconeEntregavelSchema, rotulo: texto, legenda: texto })).length(3),
+  /**
+   * Descrição do desenho do gargalo para leitores de tela (Antes e Depois). O desenho em si fica em
+   * components/home/bottlenecks/visuals/ (um por slug); gargalo novo sem desenho mostra só o texto.
+   */
+  visual: z.object({ antes: texto, depois: texto }),
 })
 
 // ---------------------------------------------------------------- portfólio
@@ -289,6 +304,7 @@ export const homeSchema = documentoBase.extend({
       sucessoTitulo: texto,
       sucesso: texto,
       erroEmail: texto,
+      erroEnvio: texto,
     }),
   }),
   diagnostico: z.object({ titulo: texto, apoio: texto, whatsappTitulo: texto }),
@@ -379,7 +395,14 @@ export const portfolioSchema = documentoBase.extend({
   titulo: texto,
   apoio: texto,
   acoes: z.object({ agendar: texto, verCases: texto }),
-  numeros: z.object({ clientesRotulo: texto, logosRotulo: texto, logos: z.array(slugSchema) }),
+  numeros: z.object({
+    clientesRotulo: texto,
+    logosRotulo: texto,
+    /** Clientes cujas logos aparecem empilhadas na abertura. */
+    logos: z.array(slugSchema),
+    /** Métricas da Home (slug em home.json, prova.metricas) repetidas na abertura. */
+    metricas: z.array(slugSchema),
+  }),
   casesTitulo: texto,
   caso: z.object({ construido: texto, quero: texto }),
   depoimentosTitulo: texto,
@@ -447,6 +470,8 @@ export const politicaPrivacidadeSchema = documentoBase.extend({
   apoio: texto,
   provisorio: z.boolean(),
   atualizadaEm: z.iso.date().nullable(),
+  /** "Atualizada em {data}" */
+  rotuloAtualizacao: texto,
   secoes: z.array(secaoDeTextoSchema),
 })
 

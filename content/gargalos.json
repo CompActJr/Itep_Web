@@ -5,9 +5,7 @@
     "rotulo": "Preço sem margem clara",
     "sintoma": "Vende bem, mas o lucro não aparece.",
     "solucao": "gestao-financeira",
-    "servicos": [
-      "custeio-e-precificacao"
-    ],
+    "servicos": ["custeio-e-precificacao"],
     "antes": "Preço copiado da concorrência ou definido no feeling.",
     "depois": "Preço calculado a partir do custo real de cada produto.",
     "entregaveis": [
@@ -32,7 +30,11 @@
         "rotulo": "Metas de venda",
         "legenda": "Quanto vender para cobrir os custos e chegar ao lucro planejado."
       }
-    ]
+    ],
+    "visual": {
+      "antes": "Antes: preço sem composição conhecida, copiado da concorrência.",
+      "depois": "Depois: preço composto por custo variável, custo fixo rateado, impostos e margem, com meta de vendas."
+    }
   },
   {
     "slug": "caixa",
@@ -40,10 +42,7 @@
     "rotulo": "Caixa sempre no aperto",
     "sintoma": "O dinheiro entra, mas some antes do fim do mês.",
     "solucao": "gestao-financeira",
-    "servicos": [
-      "estruturacao-financeira",
-      "gestao-de-indicadores-financeiros"
-    ],
+    "servicos": ["estruturacao-financeira", "gestao-de-indicadores-financeiros"],
     "antes": "Entradas e saídas misturadas, sem previsão.",
     "depois": "Controle diário e os próximos meses projetados.",
     "entregaveis": [
@@ -68,7 +67,11 @@
         "rotulo": "Projeção de caixa",
         "legenda": "Os próximos meses visíveis antes de acontecerem."
       }
-    ]
+    ],
+    "visual": {
+      "antes": "Antes: entradas e saídas irregulares, saldo ficando negativo e nenhuma previsão.",
+      "depois": "Depois: entradas e saídas controladas por categoria, saldo positivo e os próximos meses projetados."
+    }
   },
   {
     "slug": "processos",
@@ -76,9 +79,7 @@
     "rotulo": "Processos travados",
     "sintoma": "Tudo depende de alguém e as tarefas se repetem.",
     "solucao": "otimizacao-de-processos",
-    "servicos": [
-      "mapeamento-e-melhoria-de-processos"
-    ],
+    "servicos": ["mapeamento-e-melhoria-de-processos"],
     "antes": "Etapas sem dono, idas e vindas e um gargalo escondido.",
     "depois": "Fluxo redesenhado, responsáveis claros e indicadores.",
     "entregaveis": [
@@ -103,7 +104,11 @@
         "rotulo": "Indicadores",
         "legenda": "Poucos números certos para acompanhar o processo."
       }
-    ]
+    ],
+    "visual": {
+      "antes": "Antes: etapas desordenadas, uma sem responsável, retrabalho e fila antes da aprovação.",
+      "depois": "Depois: mapa do processo atual, fluxo redesenhado com responsável em cada etapa e indicadores."
+    }
   },
   {
     "slug": "estoque",
@@ -111,10 +116,7 @@
     "rotulo": "Estoque parado ou faltando",
     "sintoma": "Sobra o que não vende e falta o que sai.",
     "solucao": "gestao-de-operacoes-e-produtividade",
-    "servicos": [
-      "gestao-de-estoques",
-      "planejamento-de-demanda-e-previsao-de-producao"
-    ],
+    "servicos": ["gestao-de-estoques", "planejamento-de-demanda-e-previsao-de-producao"],
     "antes": "Compras por intuição, rupturas e dinheiro parado na prateleira.",
     "depois": "Faixa de estoque controlada, ponto de pedido e demanda prevista.",
     "entregaveis": [
@@ -139,7 +141,11 @@
         "rotulo": "Previsão de demanda",
         "legenda": "O histórico de vendas usado para antecipar o que vai sair."
       }
-    ]
+    ],
+    "visual": {
+      "antes": "Antes: nível de estoque irregular, com rupturas e excesso.",
+      "depois": "Depois: estoque entre mínimo e máximo, compras no ponto de pedido, classificação ABC e demanda prevista."
+    }
   },
   {
     "slug": "layout",
@@ -147,9 +153,7 @@
     "rotulo": "Espaço mal aproveitado",
     "sintoma": "Pessoas e materiais andando demais.",
     "solucao": "gestao-de-operacoes-e-produtividade",
-    "servicos": [
-      "estudo-de-layout-e-fluxo-operacional"
-    ],
+    "servicos": ["estudo-de-layout-e-fluxo-operacional"],
     "antes": "Postos espalhados e deslocamentos que se cruzam.",
     "depois": "Arranjo físico que segue o fluxo do trabalho.",
     "entregaveis": [
@@ -174,7 +178,11 @@
         "rotulo": "Planta da proposta",
         "legenda": "O desenho do layout pronto para implantar."
       }
-    ]
+    ],
+    "visual": {
+      "antes": "Antes: postos de trabalho espalhados e deslocamentos que se cruzam.",
+      "depois": "Depois: postos em sequência do recebimento à expedição, fluxo em linha reta e planta cotada."
+    }
   },
   {
     "slug": "direcao",
@@ -182,11 +190,7 @@
     "rotulo": "Crescer sem um plano",
     "sintoma": "O dia a dia engole qualquer objetivo.",
     "solucao": "estrategia-corporativa",
-    "servicos": [
-      "analise-de-mercado-e-interna",
-      "planejamento-estrategico-de-impacto",
-      "analise-de-viabilidade"
-    ],
+    "servicos": ["analise-de-mercado-e-interna", "planejamento-estrategico-de-impacto", "analise-de-viabilidade"],
     "antes": "Decisões apagando incêndio, cada um puxando para um lado.",
     "depois": "Objetivos, metas e um plano validado pelos números.",
     "entregaveis": [
@@ -211,7 +215,11 @@
         "rotulo": "Viabilidade financeira",
         "legenda": "Os números dizem se o próximo passo se paga."
       }
-    ]
+    ],
+    "visual": {
+      "antes": "Antes: esforços em direções diferentes, sem objetivo comum.",
+      "depois": "Depois: análise de mercado, objetivos com marcos até a meta e viabilidade financeira comprovada."
+    }
   },
   {
     "slug": "dados",
@@ -248,6 +256,10 @@
         "rotulo": "Sistema implantado",
         "legenda": "Ferramenta configurada, integrada e com a equipe treinada para usar."
       }
-    ]
+    ],
+    "visual": {
+      "antes": "Antes: decisões no achismo e dados espalhados em planilhas manuais com erros.",
+      "depois": "Depois: indicadores com meta, um painel gerencial atualizado e o sistema implantado com a equipe."
+    }
   }
 ]

@@ -125,7 +125,8 @@
       "enviando": "Enviando",
       "sucessoTitulo": "Pronto!",
       "sucesso": "Recebemos {email}. O envio automático dos materiais começa na Fase 2 do site.",
-      "erroEmail": "Informe um e-mail válido."
+      "erroEmail": "Informe um e-mail válido.",
+      "erroEnvio": "Não foi possível enviar agora. Tente de novo em instantes."
     }
   },
   "diagnostico": {

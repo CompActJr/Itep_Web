@@ -6,6 +6,7 @@ import {
   caseSchema,
   clienteSchema,
   gargaloSchema,
+  homeSchema,
   materialSchema,
   portfolioSchema,
   servicoSchema,
@@ -63,6 +64,7 @@ export function lerEValidarConteudo(): readonly ConteudoValidado[] {
     clientes: z.array(clienteSchema).parse(lerArquivo(TIPOS.clientes.arquivo)),
     materiais: z.array(materialSchema).parse(lerArquivo(TIPOS.materiais.arquivo)),
     portfolio: portfolioSchema.parse(lerArquivo(TIPOS.portfolio.arquivo)),
+    home: homeSchema.parse(lerArquivo(TIPOS.home.arquivo)),
   })
   if (problemas.length > 0) throw new Error(`Referências quebradas no conteúdo:\n- ${problemas.join('\n- ')}`)
 

@@ -13,13 +13,8 @@
   "numeros": {
     "clientesRotulo": "empresas atendidas",
     "logosRotulo": "Alguns clientes",
-    "logos": [
-      "vera-cruz",
-      "la-sorella",
-      "ativa",
-      "concreta",
-      "pronto-socorro-veterinario"
-    ]
+    "logos": ["vera-cruz", "la-sorella", "ativa", "concreta", "pronto-socorro-veterinario"],
+    "metricas": ["projetos", "satisfacao"]
   },
   "casesTitulo": "Cases",
   "caso": {

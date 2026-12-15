@@ -30,5 +30,6 @@
       "texto": "Você pode pedir acesso, correção ou exclusão dos seus dados pelo e-mail de contato da ITEP Jr.",
       "provisorio": true
     }
-  ]
+  ],
+  "rotuloAtualizacao": "Atualizada em {data}"
 }
