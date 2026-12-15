@@ -1,0 +1,298 @@
+[
+  {
+    "slug": "aeroporto-hotel",
+    "ordem": 1,
+    "nome": "Aeroporto Hotel Santa Maria",
+    "segmento": "Hotelaria",
+    "logo": "/images/clientes/aeroporto-hotel.webp",
+    "servico": "analise-de-mercado-e-interna"
+  },
+  {
+    "slug": "louregoni",
+    "ordem": 2,
+    "nome": "Louregoni Móveis Planejados",
+    "segmento": "Móveis planejados",
+    "logo": "/images/clientes/louregoni.png",
+    "servico": null
+  },
+  {
+    "slug": "clasm",
+    "ordem": 3,
+    "nome": "CLASM",
+    "segmento": "Clínica de Anestesia Santa Maria",
+    "logo": "/images/clientes/clasm.webp",
+    "servico": null
+  },
+  {
+    "slug": "anota-ai",
+    "ordem": 4,
+    "nome": "Anota AI",
+    "segmento": null,
+    "logo": "/images/clientes/anota-ai.webp",
+    "servico": null
+  },
+  {
+    "slug": "mru",
+    "ordem": 5,
+    "nome": "MRU Construções",
+    "segmento": "Construções",
+    "logo": "/images/clientes/mru.webp",
+    "servico": null
+  },
+  {
+    "slug": "ora-pois",
+    "ordem": 6,
+    "nome": "Ora Pois Café",
+    "segmento": "Cafeteria",
+    "logo": "/images/clientes/ora-pois.jpg",
+    "servico": null
+  },
+  {
+    "slug": "special-films",
+    "ordem": 7,
+    "nome": "Special Films",
+    "segmento": "Películas de controle solar",
+    "logo": "/images/clientes/special-films.webp",
+    "servico": null
+  },
+  {
+    "slug": "henrique-stefani",
+    "ordem": 8,
+    "nome": "Henrique Stefani",
+    "segmento": "Transporte e logística",
+    "logo": "/images/clientes/henrique-stefani.webp",
+    "servico": null
+  },
+  {
+    "slug": "vera-cruz",
+    "ordem": 9,
+    "nome": "Vera Cruz",
+    "segmento": "Restaurante e churrascaria",
+    "logo": "/images/clientes/vera-cruz.webp",
+    "servico": null
+  },
+  {
+    "slug": "tecset",
+    "ordem": 10,
+    "nome": "Tecset",
+    "segmento": "Tecnologia em engenharia",
+    "logo": "/images/clientes/tecset.webp",
+    "servico": null
+  },
+  {
+    "slug": "fontaniva",
+    "ordem": 11,
+    "nome": "Massas Fontaniva",
+    "segmento": null,
+    "logo": "/images/clientes/fontaniva.webp",
+    "servico": null
+  },
+  {
+    "slug": "ativa",
+    "ordem": 12,
+    "nome": "Ativa",
+    "segmento": "Centro de formação de condutores",
+    "logo": "/images/clientes/ativa.webp",
+    "servico": null
+  },
+  {
+    "slug": "mov3",
+    "ordem": 13,
+    "nome": "MOV3 Empreendimentos",
+    "segmento": null,
+    "logo": "/images/clientes/mov3.webp",
+    "servico": null
+  },
+  {
+    "slug": "cavallazzi",
+    "ordem": 14,
+    "nome": "Cavallazzi",
+    "segmento": "Fisioterapia",
+    "logo": "/images/clientes/cavallazzi.webp",
+    "servico": null
+  },
+  {
+    "slug": "prumo-certo",
+    "ordem": 15,
+    "nome": "Prumo Certo",
+    "segmento": "Engenharia e projetos",
+    "logo": "/images/clientes/prumo-certo.webp",
+    "servico": null
+  },
+  {
+    "slug": "la-sorella",
+    "ordem": 16,
+    "nome": "La Sorella",
+    "segmento": "Ristorante",
+    "logo": "/images/clientes/la-sorella.webp",
+    "servico": null
+  },
+  {
+    "slug": "neocon",
+    "ordem": 17,
+    "nome": "Neocon",
+    "segmento": "Arquitetura",
+    "logo": "/images/clientes/neocon.webp",
+    "servico": null
+  },
+  {
+    "slug": "santa-horta",
+    "ordem": 18,
+    "nome": "Santa Horta",
+    "segmento": "Insumos",
+    "logo": "/images/clientes/santa-horta.webp",
+    "servico": null
+  },
+  {
+    "slug": "emporio-garbo",
+    "ordem": 19,
+    "nome": "Empório Garbo",
+    "segmento": "Empório",
+    "logo": "/images/clientes/emporio-garbo.jpg",
+    "servico": null
+  },
+  {
+    "slug": "study-english",
+    "ordem": 20,
+    "nome": "Study English!",
+    "segmento": null,
+    "logo": "/images/clientes/study-english.webp",
+    "servico": null
+  },
+  {
+    "slug": "atribi",
+    "ordem": 21,
+    "nome": "Atribi",
+    "segmento": "Engenharia",
+    "logo": "/images/clientes/atribi.webp",
+    "servico": null
+  },
+  {
+    "slug": "vegranos",
+    "ordem": 22,
+    "nome": "Vêgranos",
+    "segmento": null,
+    "logo": "/images/clientes/vegranos.webp",
+    "servico": null
+  },
+  {
+    "slug": "mazb",
+    "ordem": 23,
+    "nome": "MAZB",
+    "segmento": "Inteligência empresarial",
+    "logo": "/images/clientes/mazb.webp",
+    "servico": null
+  },
+  {
+    "slug": "baristo",
+    "ordem": 24,
+    "nome": "Baristo",
+    "segmento": null,
+    "logo": "/images/clientes/baristo.webp",
+    "servico": null
+  },
+  {
+    "slug": "alusama",
+    "ordem": 25,
+    "nome": "Alusama",
+    "segmento": "Esquadrias",
+    "logo": "/images/clientes/alusama.webp",
+    "servico": null
+  },
+  {
+    "slug": "revigora",
+    "ordem": 26,
+    "nome": "Revigora",
+    "segmento": "Estética corpo e face",
+    "logo": "/images/clientes/revigora.jpg",
+    "servico": null
+  },
+  {
+    "slug": "lazuli",
+    "ordem": 27,
+    "nome": "Lazuli",
+    "segmento": "Criatividade em madeira",
+    "logo": "/images/clientes/lazuli.webp",
+    "servico": null
+  },
+  {
+    "slug": "di-torriani",
+    "ordem": 28,
+    "nome": "Di Torriani",
+    "segmento": "Ristorante",
+    "logo": "/images/clientes/di-torriani.webp",
+    "servico": null
+  },
+  {
+    "slug": "strike",
+    "ordem": 29,
+    "nome": "Strike",
+    "segmento": null,
+    "logo": "/images/clientes/strike.webp",
+    "servico": null
+  },
+  {
+    "slug": "concreta",
+    "ordem": 30,
+    "nome": "Concreta",
+    "segmento": "Arquitetura e interiores",
+    "logo": "/images/clientes/concreta.webp",
+    "servico": null
+  },
+  {
+    "slug": "jti",
+    "ordem": 31,
+    "nome": "JTI",
+    "segmento": null,
+    "logo": "/images/clientes/jti.webp",
+    "servico": null
+  },
+  {
+    "slug": "pronto-socorro-veterinario",
+    "ordem": 32,
+    "nome": "Pronto Socorro Veterinário",
+    "segmento": null,
+    "logo": "/images/clientes/pronto-socorro-veterinario.webp",
+    "servico": null
+  },
+  {
+    "slug": "b-e-f",
+    "ordem": 33,
+    "nome": "B&F",
+    "segmento": null,
+    "logo": "/images/clientes/b-e-f.webp",
+    "servico": null
+  },
+  {
+    "slug": "gr-estudio",
+    "ordem": 34,
+    "nome": "gr Estúdio Arquitetônico",
+    "segmento": null,
+    "logo": "/images/clientes/gr-estudio.webp",
+    "servico": null
+  },
+  {
+    "slug": "vedanna",
+    "ordem": 35,
+    "nome": "Vedanna",
+    "segmento": null,
+    "logo": "/images/clientes/vedanna.webp",
+    "servico": null
+  },
+  {
+    "slug": "ufsm",
+    "ordem": 36,
+    "nome": "UFSM",
+    "segmento": "Universidade Federal de Santa Maria",
+    "logo": "/images/clientes/ufsm.jpg",
+    "servico": null
+  },
+  {
+    "slug": "daylight",
+    "ordem": 37,
+    "nome": "Daylight",
+    "segmento": null,
+    "logo": "/images/clientes/daylight.jpg",
+    "servico": null
+  }
+]

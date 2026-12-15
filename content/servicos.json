@@ -1,0 +1,173 @@
+[
+  {
+    "slug": "analise-de-cliente",
+    "ordem": 1,
+    "nome": "Análise de Cliente",
+    "solucao": "estrategia-corporativa",
+    "resumo": "Persona, mapa de empatia e jornada do cliente.",
+    "ferramentas": "Persona, Mapa de empatia, Canvas proposta de valor, Pesquisa de Satisfação, Estruturação de Jornada do Cliente etc.",
+    "descricao": null
+  },
+  {
+    "slug": "analise-de-mercado-e-interna",
+    "ordem": 2,
+    "nome": "Análise de Mercado e Análise Interna",
+    "solucao": "estrategia-corporativa",
+    "resumo": "Análise SWOT, pesquisa de mercado e análise de concorrentes.",
+    "ferramentas": "Análise SWOT, Pesquisa de Mercado, Cliente Oculto, Matriz de Posicionamento, Estudo de Tendências, Análise de Concorrentes etc.",
+    "descricao": null
+  },
+  {
+    "slug": "cultura-organizacional-e-gestao-de-talentos",
+    "ordem": 3,
+    "nome": "Cultura Organizacional e Gestão de Talentos",
+    "solucao": "estrategia-corporativa",
+    "resumo": "Missão, visão e valores, clima organizacional e processo seletivo.",
+    "ferramentas": "Missão, Visão e Valores, Pesquisa de Clima Organizacional, Jornada do Colaborador, Imersão Empresarial, Sistemas de Incentivo a Produtividade, Employee Persona, Mapa de Empatia, Estruturação de Processo Seletivo etc.",
+    "descricao": null
+  },
+  {
+    "slug": "planejamento-estrategico-de-impacto",
+    "ordem": 4,
+    "nome": "Planejamento Estratégico de Impacto",
+    "solucao": "estrategia-corporativa",
+    "resumo": "OKRs, ciclo PDCA, matriz GUT e planos de ação.",
+    "ferramentas": "OKRs, Ciclo PDCA, Matriz GUT, Planos de Ação etc.",
+    "descricao": null
+  },
+  {
+    "slug": "mapeamento-e-melhoria-de-processos",
+    "ordem": 5,
+    "nome": "Mapeamento e Melhoria de Processos",
+    "solucao": "otimizacao-de-processos",
+    "resumo": "Fluxogramas, POPs, identificação de gargalos e melhoria contínua.",
+    "ferramentas": "Fluxogramas, POPs, SIPOC, Checklists, Identificação de Gargalos, Treinamentos, Ciclo PDCA, Melhoria Contínua etc.",
+    "descricao": null
+  },
+  {
+    "slug": "estruturacao-organizacional",
+    "ordem": 6,
+    "nome": "Estruturação Organizacional",
+    "solucao": "otimizacao-de-processos",
+    "resumo": "Organograma, descrição de cargos e treinamentos.",
+    "ferramentas": "Organograma, Descrição de Cargos, Treinamentos etc.",
+    "descricao": null
+  },
+  {
+    "slug": "ritos-e-rotinas",
+    "ordem": 7,
+    "nome": "Ritos e Rotinas",
+    "solucao": "otimizacao-de-processos",
+    "resumo": "Checklists, calendarização e sistemas de organização.",
+    "ferramentas": "Checklists, Calendarização, Google Agenda, Sistemas de Organização etc.",
+    "descricao": null
+  },
+  {
+    "slug": "estruturacao-financeira",
+    "ordem": 8,
+    "nome": "Estruturação Financeira",
+    "solucao": "gestao-financeira",
+    "resumo": "Plano de contas, fluxo de caixa e DRE.",
+    "ferramentas": "Sistema de Organização Financeira, Plano de Contas, Fluxos de caixa, DRE (Demonstrativo do Resultado do Exercício), Bancos de Dados de Vendas etc.",
+    "descricao": null
+  },
+  {
+    "slug": "custeio-e-precificacao",
+    "ordem": 9,
+    "nome": "Custeio e Precificação",
+    "solucao": "gestao-financeira",
+    "resumo": "Markup, margem de contribuição e precificação dinâmica.",
+    "ferramentas": "Sistema de precificação dinâmica/automática, Cálculo de Markup, Margem de Contribuição, Precificação Baseada no Valor, Precificação Competitiva, Custeio ABC, Variável por Absorção etc.",
+    "descricao": null
+  },
+  {
+    "slug": "gestao-de-indicadores-financeiros",
+    "ordem": 10,
+    "nome": "Gestão de Indicadores Financeiros",
+    "solucao": "gestao-financeira",
+    "resumo": "Ponto de equilíbrio, rentabilidade e lucratividade.",
+    "ferramentas": "Ponto de Equilíbrio, Margem de Contribuição, Rentabilidade, Lucratividade, Sazonalidade, Ciclo de Recompra, Receita por serviço, Custo por Serviço, Classificação de Serviços, Produtos Mais Vendidos etc.",
+    "descricao": null
+  },
+  {
+    "slug": "analise-de-viabilidade",
+    "ordem": 11,
+    "nome": "Análise de Viabilidade",
+    "solucao": "gestao-financeira",
+    "resumo": "Payback, VPL, TIR e projeção de cenários.",
+    "ferramentas": "Payback (Tempo de Retorno do Investimento), VPL (Valor Presente Líquido), TIR (Taxa Interna de Retorno), Projeção de Cenários etc.",
+    "descricao": null
+  },
+  {
+    "slug": "monitoramento-de-kpis",
+    "ordem": 12,
+    "nome": "Monitoramento de Indicadores de Performance Operacional (KPIs)",
+    "solucao": "inteligencia-em-dados",
+    "resumo": "Gestão ativa de KPIs operacionais para atingir metas.",
+    "ferramentas": "Gestão ativa de KPIs operacionais para atingimento de metas estratégicas. Monitoramento de dados em tempo real, tomada de decisão ágil e fundamentada etc.",
+    "descricao": null
+  },
+  {
+    "slug": "dashboards-e-relatorios-gerenciais",
+    "ordem": 13,
+    "nome": "Desenvolvimento de Dashboards e Relatórios Gerenciais",
+    "solucao": "inteligencia-em-dados",
+    "resumo": "Dashboards em Power BI, Excel ou sistemas de gestão.",
+    "ferramentas": "Criação de dashboards personalizados em Power BI, Excel ou sistemas de gestão etc.",
+    "descricao": null
+  },
+  {
+    "slug": "implementacao-de-sistemas-e-softwares",
+    "ordem": 14,
+    "nome": "Implementação de Sistemas e Softwares",
+    "solucao": "inteligencia-em-dados",
+    "resumo": "Implantação e treinamento em sistemas como ClickUp e Notion.",
+    "ferramentas": "Suporte, personalização e treinamento para implementação de softwares e sistemas diversos, como ClickUp, Trello, Koper, Desker, Asana, Notion, Sfhera etc.",
+    "descricao": null
+  },
+  {
+    "slug": "gestao-de-estoques",
+    "ordem": 15,
+    "nome": "Gestão de Estoques",
+    "solucao": "gestao-de-operacoes-e-produtividade",
+    "resumo": "Controle de estoques, estoque mínimo e fluxo de materiais.",
+    "ferramentas": "Sistemas de controle de estoques, definição de estoques mínimos e melhorias no fluxo de materiais etc.",
+    "descricao": null
+  },
+  {
+    "slug": "otimizacao-de-processos-produtivos",
+    "ordem": 16,
+    "nome": "Otimização de Processos Produtivos",
+    "solucao": "gestao-de-operacoes-e-produtividade",
+    "resumo": "Cronoanálise e balanceamento para reduzir tempos de ciclo.",
+    "ferramentas": "Análise e reestruturação das linhas de produção com foco em melhoria da eficiência e redução de tempos de ciclo, Cronoanálise, Balanceamento de Produção etc.",
+    "descricao": null
+  },
+  {
+    "slug": "estudo-de-layout-e-fluxo-operacional",
+    "ordem": 17,
+    "nome": "Estudo de Layout e Fluxo Operacional",
+    "solucao": "gestao-de-operacoes-e-produtividade",
+    "resumo": "Redesenho do espaço físico para reduzir deslocamentos.",
+    "ferramentas": "Planejamento e redesenho do layout físico de fábricas, escritórios ou lojas com redução de deslocamentos desnecessários e melhoria da ergonomia do espaço.",
+    "descricao": null
+  },
+  {
+    "slug": "metodologias-lean-e-5s",
+    "ordem": 18,
+    "nome": "Implementação de Metodologias Lean e 5S",
+    "solucao": "gestao-de-operacoes-e-produtividade",
+    "resumo": "Lean e 5S para eliminar desperdícios e reduzir custos.",
+    "ferramentas": "Aplicação das metodologias Lean e 5S para eliminar desperdícios, reduzir custos e melhorar a organização do ambiente de trabalho com objetivo de buscar eficiência contínua, organização e produtividade.",
+    "descricao": null
+  },
+  {
+    "slug": "planejamento-de-demanda-e-previsao-de-producao",
+    "ordem": 19,
+    "nome": "Planejamento de Demanda e Previsão de Produção",
+    "solucao": "gestao-de-operacoes-e-produtividade",
+    "resumo": "Previsão de demanda e ajuste da capacidade produtiva.",
+    "ferramentas": "Sistemas de previsão de demanda e ajuste da capacidade produtiva da empresa etc.",
+    "descricao": null
+  }
+]

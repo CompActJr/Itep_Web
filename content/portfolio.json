@@ -1,0 +1,39 @@
+{
+  "slug": "portfolio",
+  "seo": {
+    "titulo": "Portfólio",
+    "descricao": "Cases, depoimentos e as empresas que já confiaram na ITEP Jr."
+  },
+  "titulo": "Portfólio",
+  "apoio": "Projetos documentados, depoimentos e as {n} empresas que já confiaram na ITEP Jr.",
+  "acoes": {
+    "agendar": "Agendar diagnóstico gratuito",
+    "verCases": "Ver os cases"
+  },
+  "numeros": {
+    "clientesRotulo": "empresas atendidas",
+    "logosRotulo": "Alguns clientes",
+    "logos": [
+      "vera-cruz",
+      "la-sorella",
+      "ativa",
+      "concreta",
+      "pronto-socorro-veterinario"
+    ]
+  },
+  "casesTitulo": "Cases",
+  "caso": {
+    "construido": "O que foi construído",
+    "quero": "Quero um projeto assim"
+  },
+  "depoimentosTitulo": "O cliente é o nosso combustível",
+  "depoimentos": {
+    "listaTitulo": "Quem já trabalhou com a ITEP Jr.",
+    "resumoSelo": "Resumo do depoimento"
+  },
+  "clientesTitulo": "Quem confia em nossas soluções",
+  "convite": {
+    "titulo": "Sua empresa aqui?",
+    "acao": "Diagnóstico gratuito"
+  }
+}

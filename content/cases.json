@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "aeroporto-hotel",
+    "ordem": 1,
+    "titulo": "Plano de Negócios para o Aeroporto Hotel em Santa Maria",
+    "cliente": "Aeroporto Hotel",
+    "servicos": [
+      "analise-de-mercado-e-interna",
+      "analise-de-viabilidade"
+    ],
+    "destaques": [
+      "Pesquisa de mercado",
+      "Plano operacional",
+      "Viabilidade financeira"
+    ]
+  },
+  {
+    "slug": "estrategia-preco",
+    "ordem": 2,
+    "titulo": "Planejamento Estratégico e Formação de Preço de Venda",
+    "cliente": null,
+    "servicos": [
+      "planejamento-estrategico-de-impacto",
+      "custeio-e-precificacao"
+    ],
+    "destaques": [
+      "Custeio real por produto",
+      "Margem definida",
+      "Metas de venda"
+    ]
+  }
+]

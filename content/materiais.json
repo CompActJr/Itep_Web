@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "planilha-preco",
+    "ordem": 1,
+    "tipo": "planilha",
+    "titulo": "Planilha de Formação de Preço de Venda",
+    "servico": "custeio-e-precificacao"
+  },
+  {
+    "slug": "planilha-caixa",
+    "ordem": 2,
+    "tipo": "planilha",
+    "titulo": "Planilha de Controle Diário e Análise de Fluxo de Caixa",
+    "servico": "estruturacao-financeira"
+  },
+  {
+    "slug": "ebook-estrategia",
+    "ordem": 3,
+    "tipo": "ebook",
+    "titulo": "E-book: Como Estruturar e Executar uma Gestão Estratégica",
+    "servico": "planejamento-estrategico-de-impacto"
+  }
+]

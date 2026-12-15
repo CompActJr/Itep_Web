@@ -1,0 +1,104 @@
+[
+  {
+    "slug": "estrategia-corporativa",
+    "ordem": 1,
+    "nome": "Estratégia Corporativa",
+    "nomeCurto": "Estratégia",
+    "icone": "chess",
+    "resumo": "Para empresas que precisam decidir com mais clareza para onde vão.",
+    "dores": [
+      "Estão desorganizadas ou desalinhadas internamente, **o time não se entende e não caminha na mesma direção!**",
+      "Sentem que trabalham muito, mas **crescem pouco**.",
+      "Precisam **decidir com mais clareza** para onde vão.",
+      "Querem **alcançar o público certo** e fortalecer sua marca.",
+      "Buscam liderar com **mais estratégia, não só com urgência**."
+    ],
+    "doresResumo": [
+      "Têm um time que **não caminha na mesma direção**.",
+      "Trabalham muito, mas **crescem pouco**.",
+      "Precisam **decidir com mais clareza** para onde vão.",
+      "Querem **alcançar o público certo** e fortalecer a marca.",
+      "Buscam liderar com **estratégia, não só com urgência**."
+    ]
+  },
+  {
+    "slug": "otimizacao-de-processos",
+    "ordem": 2,
+    "nome": "Otimização de Processos",
+    "nomeCurto": "Processos",
+    "icone": "report",
+    "resumo": "Para empresas que querem crescer com estrutura e não no caos.",
+    "dores": [
+      "Sofrem com problemas de **despadronização** no que é produzido, perdem tempo com **retrabalho** e correções. Cada um faz do seu jeito e os **erros** se repetem o tempo todo.",
+      "Sentem que **a equipe trabalha demais, mas a produtividade não acompanha**. Todo mundo está sempre ocupado, mas os resultados parecem não sair do lugar.",
+      "Precisam organizar seus fluxos internos para ganhar agilidade e eficiência. Têm processos confusos que **atrasam entregas**, prejudicam o atendimento e geram **desperdícios**.",
+      "Querem crescer com estrutura e não no caos. Sabem que a situação atual **não sustenta o crescimento**."
+    ],
+    "doresResumo": [
+      "Sofrem com **retrabalho**, erros repetidos e falta de padrão.",
+      "Têm equipe ocupada, mas **produtividade que não acompanha**.",
+      "Têm processos confusos que **atrasam entregas**.",
+      "Querem **crescer com estrutura**, não no caos."
+    ]
+  },
+  {
+    "slug": "gestao-financeira",
+    "ordem": 3,
+    "nome": "Gestão Financeira",
+    "nomeCurto": "Financeira",
+    "icone": "money",
+    "resumo": "Para empresas que querem crescer de forma sustentável, sem depender de improvisos.",
+    "dores": [
+      "Têm receita recorrente, mas não têm lucro significativo: **o esforço é grande, mas o resultado financeiro não acompanha.**",
+      "Precificam seus produtos ou serviços de forma intuitiva, sem considerar todos os custos envolvidos e **sem garantir a rentabilidade necessária para manter o negócio saudável.**",
+      "Precisam tomar decisões importantes, como realizar investimentos, contratar novos colaboradores ou reduzir despesas, mas enfrentam **insegurança por falta de controle financeiro estruturado.**",
+      "**Desejam crescer de forma sustentável,** com planejamento e tranquilidade, sem depender de improvisos ou de crédito bancário para manter o caixa."
+    ],
+    "doresResumo": [
+      "Faturam, mas **o lucro não aparece**.",
+      "Precificam **no feeling**, sem garantir rentabilidade.",
+      "Decidem investimentos **sem controle financeiro**.",
+      "Querem **crescer sem improviso** nem crédito bancário."
+    ]
+  },
+  {
+    "slug": "inteligencia-em-dados",
+    "ordem": 4,
+    "nome": "Inteligência em Dados",
+    "nomeCurto": "Dados",
+    "icone": "data",
+    "resumo": "Para empresas que querem decidir com base em dados, e não no achismo.",
+    "dores": [
+      "Têm **dados dispersos ou mal organizados,** dificultando a análise de resultados e o acompanhamento de indicadores relevantes para a gestão.",
+      "**Investem em sistemas e softwares, mas não os utilizam de forma plena**, seja por falta de conhecimento técnico, má configuração ou ausência de integração entre plataformas.",
+      "Estão sobrecarregando planilhas e outras **ferramentas manuais**, que consomem tempo, são **suscetíveis a erros** e não oferecem uma visão em tempo real do negócio.",
+      "Planejam implementar um novo **software de gestão** (ERP, CRM, BI etc.), mas **não sabem por onde começar**, nem como garantir que a ferramenta será realmente bem utilizada."
+    ],
+    "doresResumo": [
+      "Têm **dados dispersos** e indicadores difíceis de acompanhar.",
+      "**Investem em sistemas, mas não os usam** por completo.",
+      "Dependem de **planilhas manuais**, lentas e sujeitas a erro.",
+      "Querem um ERP, CRM ou BI e **não sabem por onde começar**."
+    ]
+  },
+  {
+    "slug": "gestao-de-operacoes-e-produtividade",
+    "ordem": 5,
+    "nome": "Gestão de Operações e Produtividade",
+    "nomeCurto": "Operações",
+    "icone": "flow",
+    "resumo": "Para empresas que querem eliminar desperdícios e otimizar recursos.",
+    "dores": [
+      "Têm **dificuldade em controlar estoques de forma eficiente, gerando perdas, excessos ou rupturas** que afetam diretamente o fluxo de caixa e o atendimento ao cliente.",
+      "Possuem um **layout de estoque ou de produção desorganizado ou pouco funcional**, o que impacta na agilidade dos processos e no tempo de resposta da equipe.",
+      "Enfrentam **baixa produtividade** e não sabem exatamente onde estão os gargalos ou onde investir para melhorar. Desejam recalcular seus processos para **eliminar desperdícios e otimizar recursos.**",
+      "Têm **dificuldade em prever a demanda com precisão**, o que leva a decisões reativas, compras mal planejadas e sobrecarga operacional."
+    ],
+    "doresResumo": [
+      "Perdem dinheiro com **estoque sobrando ou faltando**.",
+      "Têm um **layout** de estoque ou produção que atrasa a equipe.",
+      "Têm **baixa produtividade** e não sabem onde está o gargalo.",
+      "Não conseguem **prever a demanda** e compram mal."
+    ]
+  }
+]

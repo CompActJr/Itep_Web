@@ -1,0 +1,140 @@
+{
+  "slug": "quem-somos",
+  "seo": {
+    "titulo": "Quem somos",
+    "descricao": "Empresa Júnior da UFSM que atua com consultoria empresarial na área de engenharia de processos."
+  },
+  "titulo": "Quem somos",
+  "introducao": "Somos uma **Empresa Júnior** da Universidade Federal de Santa Maria (UFSM) que atua com **consultoria empresarial** na área de engenharia de processos.",
+  "acoes": {
+    "agendar": "Agendar diagnóstico gratuito",
+    "valores": "Nossos valores",
+    "conhecer": "Conheça a ITEP Jr."
+  },
+  "equipe": {
+    "src": "/images/fotos/equipe-premiacao.webp",
+    "alt": "Integrantes da ITEP Jr. reunidos atrás de uma faixa com o logo da empresa",
+    "largura": 772,
+    "altura": 307,
+    "legenda": "Tripulação ITEP"
+  },
+  "tripulacao": {
+    "titulo": "Tripulação ITEP",
+    "fotos": [
+      {
+        "slug": "equipe-com-cliente",
+        "ordem": 1,
+        "imagem": null,
+        "rotulo": "Equipe com um cliente",
+        "especificacao": "equipe em reunião com um cliente, horizontal, 1600 × 1200 px",
+        "legenda": null
+      },
+      {
+        "slug": "dia-a-dia",
+        "ordem": 2,
+        "imagem": null,
+        "rotulo": "Dia a dia na sala",
+        "especificacao": "dia a dia na sala da ITEP Jr., no Prédio 9F, horizontal, 1600 × 1200 px",
+        "legenda": null
+      },
+      {
+        "slug": "predio-9f",
+        "ordem": 3,
+        "imagem": {
+          "src": "/images/fotos/predio-9f.webp",
+          "alt": "Fachada do Prédio 9F da UFSM, onde fica a ITEP Jr.",
+          "largura": 457,
+          "altura": 216
+        },
+        "rotulo": "Fachada do Prédio 9F",
+        "especificacao": null,
+        "legenda": "Prédio 9F, UFSM"
+      }
+    ]
+  },
+  "diferencial": {
+    "titulo": "Nosso diferencial",
+    "itens": [
+      {
+        "slug": "mej",
+        "ordem": 1,
+        "titulo": "MEJ",
+        "texto": "Lucro convertido em capacitação e experiências para os membros"
+      },
+      {
+        "slug": "ufsm",
+        "ordem": 2,
+        "titulo": "UFSM",
+        "texto": "Respaldo da maior universidade do interior do RS"
+      },
+      {
+        "slug": "nota",
+        "ordem": 3,
+        "titulo": "9,8",
+        "texto": "Nota média de satisfação dos nossos clientes"
+      },
+      {
+        "slug": "sob-medida",
+        "ordem": 4,
+        "titulo": "100%",
+        "texto": "Serviço 100% personalizado, inovador e tecnológico"
+      }
+    ],
+    "ocultarNaPagina": [
+      "nota"
+    ]
+  },
+  "valores": {
+    "titulo": "Nossos valores",
+    "itens": [
+      {
+        "slug": "tripulacao",
+        "ordem": 1,
+        "icone": "crew",
+        "titulo": "Tripulação ITEP",
+        "texto": "Para nós, cada ITEPer é indispensável. É a singularidade de cada um que fortalece o todo.",
+        "resumo": "Cada ITEPer é indispensável e fortalece o todo."
+      },
+      {
+        "slug": "foguete",
+        "ordem": 2,
+        "icone": "rocket",
+        "titulo": "Foguete não tem ré",
+        "texto": "O inconformismo é o que nos move em busca de resultados cada dia melhores.",
+        "resumo": "O inconformismo nos move a resultados cada dia melhores."
+      },
+      {
+        "slug": "combustivel",
+        "ordem": 3,
+        "icone": "fuel",
+        "titulo": "O cliente é o nosso combustível",
+        "texto": "Para nós, a necessidade do cliente é o que nos move. Nossa paixão está nos resultados que geramos e nos projetos aos quais nos dedicamos.",
+        "resumo": "A necessidade do cliente é o que nos move."
+      },
+      {
+        "slug": "turbulenta",
+        "ordem": 4,
+        "icone": "plane",
+        "titulo": "A viagem é turbulenta",
+        "texto": "Em meio às dificuldades que surgem ao longo do caminho, nos agarramos aos nossos propósitos, sabendo que podemos contar uns com os outros.",
+        "resumo": "Nas dificuldades, seguimos o propósito e contamos uns com os outros."
+      },
+      {
+        "slug": "orgulho",
+        "ordem": 5,
+        "icone": "pride",
+        "titulo": "Orgulho de ser ITEPer",
+        "texto": "Nós nos orgulhamos da nossa história e do caminho que nos trouxe até aqui. Honramos essa jornada, nossos colaboradores e nossos clientes com atitudes, comprometimento e vontade de fazer acontecer.",
+        "resumo": "Honramos nossa história, nossa equipe e nossos clientes."
+      }
+    ]
+  },
+  "processoSeletivo": {
+    "publico": "Para estudantes da UFSM",
+    "titulo": "Quer fazer parte da tripulação?",
+    "acao": "Conhecer o Processo Seletivo",
+    "instagram": "Datas no {usuario}",
+    "lema": "Foguete",
+    "lemaDestaque": "não tem ré."
+  }
+}

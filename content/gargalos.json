@@ -1,0 +1,253 @@
+[
+  {
+    "slug": "preco",
+    "ordem": 1,
+    "rotulo": "Preço sem margem clara",
+    "sintoma": "Vende bem, mas o lucro não aparece.",
+    "solucao": "gestao-financeira",
+    "servicos": [
+      "custeio-e-precificacao"
+    ],
+    "antes": "Preço copiado da concorrência ou definido no feeling.",
+    "depois": "Preço calculado a partir do custo real de cada produto.",
+    "entregaveis": [
+      {
+        "slug": "custeio",
+        "ordem": 1,
+        "icone": "calculator",
+        "rotulo": "Custeio por produto",
+        "legenda": "Quanto cada item custa de verdade, com os custos fixos rateados."
+      },
+      {
+        "slug": "margem",
+        "ordem": 2,
+        "icone": "percent",
+        "rotulo": "Margem definida",
+        "legenda": "A margem que você quer, explícita dentro do preço."
+      },
+      {
+        "slug": "metas",
+        "ordem": 3,
+        "icone": "target",
+        "rotulo": "Metas de venda",
+        "legenda": "Quanto vender para cobrir os custos e chegar ao lucro planejado."
+      }
+    ]
+  },
+  {
+    "slug": "caixa",
+    "ordem": 2,
+    "rotulo": "Caixa sempre no aperto",
+    "sintoma": "O dinheiro entra, mas some antes do fim do mês.",
+    "solucao": "gestao-financeira",
+    "servicos": [
+      "estruturacao-financeira",
+      "gestao-de-indicadores-financeiros"
+    ],
+    "antes": "Entradas e saídas misturadas, sem previsão.",
+    "depois": "Controle diário e os próximos meses projetados.",
+    "entregaveis": [
+      {
+        "slug": "controle",
+        "ordem": 1,
+        "icone": "wallet",
+        "rotulo": "Controle diário",
+        "legenda": "Entradas e saídas registradas e categorizadas todos os dias."
+      },
+      {
+        "slug": "estrutura",
+        "ordem": 2,
+        "icone": "layers",
+        "rotulo": "Estrutura financeira",
+        "legenda": "Plano de contas e separação entre o caixa da empresa e o pessoal."
+      },
+      {
+        "slug": "projecao",
+        "ordem": 3,
+        "icone": "calendar",
+        "rotulo": "Projeção de caixa",
+        "legenda": "Os próximos meses visíveis antes de acontecerem."
+      }
+    ]
+  },
+  {
+    "slug": "processos",
+    "ordem": 3,
+    "rotulo": "Processos travados",
+    "sintoma": "Tudo depende de alguém e as tarefas se repetem.",
+    "solucao": "otimizacao-de-processos",
+    "servicos": [
+      "mapeamento-e-melhoria-de-processos"
+    ],
+    "antes": "Etapas sem dono, idas e vindas e um gargalo escondido.",
+    "depois": "Fluxo redesenhado, responsáveis claros e indicadores.",
+    "entregaveis": [
+      {
+        "slug": "mapeamento",
+        "ordem": 1,
+        "icone": "map",
+        "rotulo": "Mapeamento atual",
+        "legenda": "Como o trabalho acontece hoje, etapa por etapa."
+      },
+      {
+        "slug": "redesenho",
+        "ordem": 2,
+        "icone": "workflow",
+        "rotulo": "Processo redesenhado",
+        "legenda": "Etapas desnecessárias eliminadas e um responsável para cada uma."
+      },
+      {
+        "slug": "indicadores",
+        "ordem": 3,
+        "icone": "gauge",
+        "rotulo": "Indicadores",
+        "legenda": "Poucos números certos para acompanhar o processo."
+      }
+    ]
+  },
+  {
+    "slug": "estoque",
+    "ordem": 4,
+    "rotulo": "Estoque parado ou faltando",
+    "sintoma": "Sobra o que não vende e falta o que sai.",
+    "solucao": "gestao-de-operacoes-e-produtividade",
+    "servicos": [
+      "gestao-de-estoques",
+      "planejamento-de-demanda-e-previsao-de-producao"
+    ],
+    "antes": "Compras por intuição, rupturas e dinheiro parado na prateleira.",
+    "depois": "Faixa de estoque controlada, ponto de pedido e demanda prevista.",
+    "entregaveis": [
+      {
+        "slug": "abc",
+        "ordem": 1,
+        "icone": "chart",
+        "rotulo": "Classificação ABC",
+        "legenda": "Os itens que mais pesam recebem mais atenção."
+      },
+      {
+        "slug": "pedido",
+        "ordem": 2,
+        "icone": "package",
+        "rotulo": "Ponto de pedido",
+        "legenda": "A hora certa de comprar, sem ruptura e sem excesso."
+      },
+      {
+        "slug": "demanda",
+        "ordem": 3,
+        "icone": "trending",
+        "rotulo": "Previsão de demanda",
+        "legenda": "O histórico de vendas usado para antecipar o que vai sair."
+      }
+    ]
+  },
+  {
+    "slug": "layout",
+    "ordem": 5,
+    "rotulo": "Espaço mal aproveitado",
+    "sintoma": "Pessoas e materiais andando demais.",
+    "solucao": "gestao-de-operacoes-e-produtividade",
+    "servicos": [
+      "estudo-de-layout-e-fluxo-operacional"
+    ],
+    "antes": "Postos espalhados e deslocamentos que se cruzam.",
+    "depois": "Arranjo físico que segue o fluxo do trabalho.",
+    "entregaveis": [
+      {
+        "slug": "fluxo",
+        "ordem": 1,
+        "icone": "route",
+        "rotulo": "Fluxo de materiais",
+        "legenda": "O caminho de cada material, do recebimento à expedição."
+      },
+      {
+        "slug": "arranjo",
+        "ordem": 2,
+        "icone": "grid",
+        "rotulo": "Novo arranjo físico",
+        "legenda": "Postos reposicionados na ordem em que o trabalho acontece."
+      },
+      {
+        "slug": "planta",
+        "ordem": 3,
+        "icone": "ruler",
+        "rotulo": "Planta da proposta",
+        "legenda": "O desenho do layout pronto para implantar."
+      }
+    ]
+  },
+  {
+    "slug": "direcao",
+    "ordem": 6,
+    "rotulo": "Crescer sem um plano",
+    "sintoma": "O dia a dia engole qualquer objetivo.",
+    "solucao": "estrategia-corporativa",
+    "servicos": [
+      "analise-de-mercado-e-interna",
+      "planejamento-estrategico-de-impacto",
+      "analise-de-viabilidade"
+    ],
+    "antes": "Decisões apagando incêndio, cada um puxando para um lado.",
+    "depois": "Objetivos, metas e um plano validado pelos números.",
+    "entregaveis": [
+      {
+        "slug": "mercado",
+        "ordem": 1,
+        "icone": "search",
+        "rotulo": "Análise de mercado",
+        "legenda": "Clientes, concorrência e cenário colocados no papel."
+      },
+      {
+        "slug": "objetivos",
+        "ordem": 2,
+        "icone": "flag",
+        "rotulo": "Objetivos e metas",
+        "legenda": "Onde a empresa quer chegar, com prazos e responsáveis."
+      },
+      {
+        "slug": "viabilidade",
+        "ordem": 3,
+        "icone": "scale",
+        "rotulo": "Viabilidade financeira",
+        "legenda": "Os números dizem se o próximo passo se paga."
+      }
+    ]
+  },
+  {
+    "slug": "dados",
+    "ordem": 7,
+    "rotulo": "Decisões no achismo",
+    "sintoma": "\"Parece que...\", \"eu acho que...\": os números existem, mas ninguém enxerga.",
+    "solucao": "inteligencia-em-dados",
+    "servicos": [
+      "monitoramento-de-kpis",
+      "dashboards-e-relatorios-gerenciais",
+      "implementacao-de-sistemas-e-softwares"
+    ],
+    "antes": "Dados espalhados em planilhas manuais e decisões tomadas no feeling.",
+    "depois": "Indicadores definidos e um painel atualizado para decidir com base em dados.",
+    "entregaveis": [
+      {
+        "slug": "kpis",
+        "ordem": 1,
+        "icone": "gauge",
+        "rotulo": "Indicadores (KPIs)",
+        "legenda": "Quais números acompanhar, com meta para cada um."
+      },
+      {
+        "slug": "painel",
+        "ordem": 2,
+        "icone": "chart",
+        "rotulo": "Dashboard gerencial",
+        "legenda": "Os indicadores reunidos em um painel no Power BI, no Excel ou no sistema da empresa."
+      },
+      {
+        "slug": "sistema",
+        "ordem": 3,
+        "icone": "layers",
+        "rotulo": "Sistema implantado",
+        "legenda": "Ferramenta configurada, integrada e com a equipe treinada para usar."
+      }
+    ]
+  }
+]

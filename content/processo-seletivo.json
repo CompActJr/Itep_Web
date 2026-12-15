@@ -1,0 +1,43 @@
+{
+  "slug": "processo-seletivo",
+  "seo": {
+    "titulo": "Processo Seletivo",
+    "descricao": "Faça parte da tripulação da ITEP Jr., empresa júnior de consultoria da UFSM."
+  },
+  "titulo": "Processo Seletivo",
+  "apoio": "Para estudantes da UFSM que querem levar consultoria a empresas reais desde a graduação.",
+  "acoes": {
+    "instagram": "Ver as datas no {usuario}",
+    "valores": "Conhecer nossos valores"
+  },
+  "convite": {
+    "publico": "Para estudantes da UFSM",
+    "titulo": "Quer fazer parte da tripulação?",
+    "lema": "Foguete",
+    "lemaDestaque": "não tem ré."
+  },
+  "provisorio": true,
+  "secoes": [
+    {
+      "slug": "quem-pode",
+      "ordem": 1,
+      "titulo": "Quem pode participar",
+      "texto": "Estudantes da UFSM. Requisitos por curso e semestre a confirmar com a ITEP Jr.",
+      "provisorio": true
+    },
+    {
+      "slug": "etapas",
+      "ordem": 2,
+      "titulo": "Etapas e cronograma",
+      "texto": "As etapas e as datas de cada edição são divulgadas no Instagram da ITEP Jr. Esta seção recebe o cronograma oficial quando a ITEP enviar.",
+      "provisorio": true
+    },
+    {
+      "slug": "por-que",
+      "ordem": 3,
+      "titulo": "Por que entrar",
+      "texto": "Experiência prática em projetos de consultoria para empresas reais, com o respaldo da UFSM.",
+      "provisorio": true
+    }
+  ]
+}

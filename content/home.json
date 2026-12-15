@@ -1,0 +1,136 @@
+{
+  "slug": "home",
+  "seo": {
+    "titulo": "ITEP Jr. | Empresa de consultoria - a maior empresa júnior do interior do RS",
+    "descricao": "Empresa Júnior da UFSM que atua com consultoria empresarial na área de engenharia de processos: estratégia, processos, finanças, dados e operações."
+  },
+  "hero": {
+    "titulo": "Transforme a sua empresa com a força de uma consultoria estratégica.",
+    "apoio": "Melhore processos, reduza custos e aumente sua competitividade com soluções sob medida para o seu negócio.",
+    "acaoPrincipal": "Agende diagnóstico gratuito",
+    "acaoSecundaria": "Conhecer as soluções",
+    "simboloAlt": "Símbolo da ITEP Jr."
+  },
+  "prova": {
+    "titulo": "A ITEP Jr. em números e empresas atendidas",
+    "tituloSemClientes": "A ITEP Jr. em números",
+    "clientesTitulo": "Quem confia em nossas soluções",
+    "metricas": [
+      {
+        "slug": "anos",
+        "ordem": 1,
+        "tipo": "anos",
+        "rotulo": "anos de mercado",
+        "visual": "linha-do-tempo",
+        "legendaInicio": "2008",
+        "legendaFim": "hoje"
+      },
+      {
+        "slug": "projetos",
+        "ordem": 2,
+        "tipo": "numero",
+        "valor": 220,
+        "prefixo": "+",
+        "rotulo": "projetos realizados",
+        "visual": "projetos"
+      },
+      {
+        "slug": "satisfacao",
+        "ordem": 3,
+        "tipo": "texto",
+        "exibicao": "9,8",
+        "rotulo": "satisfação dos clientes",
+        "visual": "satisfacao",
+        "legendaInicio": "0",
+        "legendaFim": "nota 10"
+      },
+      {
+        "slug": "maior",
+        "ordem": 4,
+        "tipo": "texto",
+        "exibicao": "Maior",
+        "rotulo": "empresa júnior do interior",
+        "visual": "interior",
+        "legendaInicio": "Interior do RS",
+        "legendaFim": "Santa Maria"
+      }
+    ]
+  },
+  "gargalos": {
+    "titulo": "Qual é o seu principal gargalo?",
+    "apoio": "Escolha um e veja o entregável que a ITEP Jr. coloca nas suas mãos.",
+    "atalhosRotulo": "Ou comece pela área:",
+    "todosServicos": "Todos os serviços",
+    "painel": {
+      "solucaoSingular": "Solução da ITEP Jr.: ",
+      "solucaoPlural": "Soluções da ITEP Jr.: ",
+      "conectorLista": " e ",
+      "comparar": "Comparar antes e depois",
+      "antes": "Antes",
+      "depois": "Depois",
+      "recebe": "O que você recebe",
+      "verSolucao": "Ver a solução",
+      "resolver": "Quero resolver isso"
+    }
+  },
+  "comoFunciona": {
+    "titulo": "Como funciona o diagnóstico gratuito",
+    "apoio": "Do primeiro contato ao plano em execução.",
+    "passos": [
+      {
+        "slug": "contato",
+        "ordem": 1,
+        "titulo": "Você conta o desafio",
+        "texto": "Pelo formulário ou pelo WhatsApp."
+      },
+      {
+        "slug": "conversa",
+        "ordem": 2,
+        "titulo": "Conversa de diagnóstico",
+        "texto": "Cerca de 45 minutos sobre a sua operação."
+      },
+      {
+        "slug": "proposta",
+        "ordem": 3,
+        "titulo": "Proposta sob medida",
+        "texto": "Escopo, prazo e investimento para o seu caso."
+      },
+      {
+        "slug": "execucao",
+        "ordem": 4,
+        "titulo": "Execução com a tripulação",
+        "texto": "Consultores aplicam a solução com a sua equipe."
+      }
+    ]
+  },
+  "quemSomos": {
+    "titulo": "Quem somos",
+    "texto": "Somos uma **Empresa Júnior da UFSM** que faz consultoria empresarial em engenharia de processos.",
+    "acao": "Conheça a ITEP Jr."
+  },
+  "cases": {
+    "titulo": "O cliente é o nosso combustível",
+    "verPortfolio": "Ver portfólio completo",
+    "casesTitulo": "Cases documentados"
+  },
+  "materiais": {
+    "titulo": "Materiais gratuitos",
+    "apoio": "Ferramentas da ITEP Jr. para aplicar na sua empresa hoje.",
+    "receber": "Receber grátis",
+    "fechar": "Fechar",
+    "formulario": {
+      "rotulo": "Para onde enviamos?",
+      "placeholder": "seu@email.com",
+      "enviar": "Enviar",
+      "enviando": "Enviando",
+      "sucessoTitulo": "Pronto!",
+      "sucesso": "Recebemos {email}. O envio automático dos materiais começa na Fase 2 do site.",
+      "erroEmail": "Informe um e-mail válido."
+    }
+  },
+  "diagnostico": {
+    "titulo": "Agende seu diagnóstico gratuito",
+    "apoio": "O primeiro passo é **totalmente gratuito**: conte o desafio e marcamos a conversa.",
+    "whatsappTitulo": "Prefere conversar agora?"
+  }
+}

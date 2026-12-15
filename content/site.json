@@ -1,0 +1,197 @@
+{
+  "slug": "site",
+  "nome": "ITEP Jr.",
+  "razaoSocial": "ITEP Jr. - Inovações Tecnológicas em Engenharia de Processos Júnior",
+  "cnpj": "10.384.010/0001-21",
+  "descricao": "Empresa Júnior da UFSM que atua com consultoria empresarial na área de engenharia de processos: estratégia, processos, finanças, dados e operações.",
+  "lema": "A maior empresa júnior do interior do Rio Grande do Sul",
+  "fundacao": "2008-07-18",
+  "contato": {
+    "whatsappExibicao": "+55 (55) 99708-1902",
+    "whatsappNumero": "5555997081902",
+    "email": "contato@itepjr.com",
+    "site": "itepconsultoria.com",
+    "horario": "Segunda a sexta, das 8h às 18h"
+  },
+  "endereco": {
+    "rua": "Av. Roraima, 1000, Prédio 9F",
+    "predio": "Prédio 9F",
+    "referencia": "Térreo, ao lado do RU2 (Centro de Arquitetura e Urbanismo)",
+    "cidade": "Santa Maria",
+    "estado": "RS",
+    "cep": "97105-970",
+    "instituicao": "Universidade Federal de Santa Maria",
+    "instituicaoSigla": "UFSM"
+  },
+  "redes": [
+    {
+      "slug": "instagram",
+      "ordem": 1,
+      "rotulo": "Instagram",
+      "usuario": "@itepjr",
+      "url": "https://www.instagram.com/itepjr"
+    },
+    {
+      "slug": "linkedin",
+      "ordem": 2,
+      "rotulo": "LinkedIn",
+      "usuario": "/itepjr",
+      "url": "https://www.linkedin.com/company/itepjr"
+    }
+  ],
+  "navegacao": [
+    {
+      "slug": "solucoes",
+      "ordem": 1,
+      "rotulo": "Soluções",
+      "href": "/servicos"
+    },
+    {
+      "slug": "diagnostico",
+      "ordem": 2,
+      "rotulo": "Diagnóstico",
+      "href": "/#como-funciona"
+    },
+    {
+      "slug": "quem-somos",
+      "ordem": 3,
+      "rotulo": "Quem somos",
+      "href": "/quem-somos"
+    },
+    {
+      "slug": "portfolio",
+      "ordem": 4,
+      "rotulo": "Portfólio",
+      "href": "/portfolio"
+    },
+    {
+      "slug": "materiais",
+      "ordem": 5,
+      "rotulo": "Materiais",
+      "href": "/#materiais"
+    }
+  ],
+  "menu": {
+    "rotuloInicio": "ITEP Jr., página inicial",
+    "rotuloNavegacao": "Principal",
+    "titulo": "Menu",
+    "abrir": "Abrir menu",
+    "fechar": "Fechar menu",
+    "agendar": "Agendar diagnóstico",
+    "agendarLongo": "Agendar diagnóstico gratuito",
+    "whatsapp": "WhatsApp",
+    "processoSeletivo": {
+      "rotulo": "Processo Seletivo",
+      "apoio": "Para estudantes da UFSM",
+      "href": "/processo-seletivo"
+    }
+  },
+  "mensagensWhatsapp": {
+    "padrao": "Olá, ITEP Jr.!",
+    "diagnostico": "Olá, ITEP Jr.! Quero conversar sobre um diagnóstico gratuito.",
+    "flutuante": "Olá, ITEP Jr.! Vim pelo site e gostaria de conversar."
+  },
+  "rodape": {
+    "descricao": "Empresa Júnior da UFSM, vinculada à Engenharia de Produção, desde 2008.",
+    "colunaInstitucional": "Institucional",
+    "colunaSolucoes": "Soluções",
+    "colunaContato": "Contato",
+    "links": [
+      {
+        "slug": "quem-somos",
+        "ordem": 1,
+        "rotulo": "Quem somos",
+        "href": "/quem-somos"
+      },
+      {
+        "slug": "servicos",
+        "ordem": 2,
+        "rotulo": "Serviços",
+        "href": "/servicos"
+      },
+      {
+        "slug": "portfolio",
+        "ordem": 3,
+        "rotulo": "Portfólio",
+        "href": "/portfolio"
+      },
+      {
+        "slug": "processo-seletivo",
+        "ordem": 4,
+        "rotulo": "Processo Seletivo",
+        "href": "/processo-seletivo"
+      },
+      {
+        "slug": "contato",
+        "ordem": 5,
+        "rotulo": "Contato",
+        "href": "/contato"
+      }
+    ],
+    "privacidade": {
+      "rotulo": "Política de Privacidade",
+      "href": "/politica-de-privacidade"
+    },
+    "creditos": "Site desenvolvido pela CompAct Jr.",
+    "rotuloRede": "Rede social da ITEP Jr.: {rede}"
+  },
+  "chamadaFinal": {
+    "titulo": "Vamos descobrir o gargalo da sua empresa?",
+    "apoio": "O primeiro passo é totalmente gratuito.",
+    "original": "Quer saber quais ferramentas resolverão os maiores problemas da tua empresa? Te ajudamos a dar esse primeiro passo de forma totalmente gratuita!",
+    "acaoPrincipal": "Agendar diagnóstico gratuito",
+    "acaoWhatsapp": "Conversar no WhatsApp"
+  },
+  "interface": {
+    "trilha": "Trilha de navegação",
+    "inicio": "Início",
+    "voltarTopo": "Voltar ao topo",
+    "falarWhatsapp": "Falar com a ITEP Jr. no WhatsApp",
+    "rolarProxima": "Rolar para a próxima seção",
+    "verResumo": "Ver resumo",
+    "fotoPendente": "Foto pendente: {especificacao}"
+  },
+  "imagens": {
+    "pessoaEquipe": {
+      "src": "/images/equipe/equipe-itep.webp",
+      "alt": "Integrante da ITEP Jr. de braços cruzados, com a camisa azul da empresa",
+      "largura": 453,
+      "altura": 419
+    }
+  },
+  "naoEncontrada": {
+    "titulo": "Página não encontrada",
+    "apoio": "O endereço não existe ou mudou.",
+    "voltar": "Voltar para a Página Inicial",
+    "verSolucoes": "Ver as soluções"
+  },
+  "atalhos": {
+    "titulo": "Enquanto isso",
+    "itens": [
+      {
+        "slug": "diagnostico",
+        "ordem": 1,
+        "icone": "calendario",
+        "titulo": "Agendar diagnóstico gratuito",
+        "texto": "Conte o gargalo da sua empresa e marcamos a conversa.",
+        "href": "/#diagnostico"
+      },
+      {
+        "slug": "solucoes",
+        "ordem": 2,
+        "icone": "camadas",
+        "titulo": "Conhecer as soluções",
+        "texto": "Cinco frentes de consultoria e 19 serviços sob medida.",
+        "href": "/servicos"
+      },
+      {
+        "slug": "whatsapp",
+        "ordem": 3,
+        "icone": "whatsapp",
+        "titulo": "Conversar no WhatsApp",
+        "texto": "Fale direto com a equipe, de segunda a sexta.",
+        "href": "https://wa.me/5555997081902"
+      }
+    ]
+  }
+}

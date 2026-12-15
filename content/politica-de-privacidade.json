@@ -1,0 +1,34 @@
+{
+  "slug": "politica-de-privacidade",
+  "seo": {
+    "titulo": "Política de Privacidade",
+    "descricao": "Como a ITEP Jr. trata os dados enviados pelo site."
+  },
+  "titulo": "Política de Privacidade",
+  "apoio": "Texto provisório. A versão oficial será redigida e aprovada pela ITEP Jr. antes do lançamento.",
+  "provisorio": true,
+  "atualizadaEm": null,
+  "secoes": [
+    {
+      "slug": "dados-coletados",
+      "ordem": 1,
+      "titulo": "Dados coletados",
+      "texto": "O formulário de contato pede nome, empresa, WhatsApp, e-mail, o principal gargalo e uma mensagem opcional.",
+      "provisorio": true
+    },
+    {
+      "slug": "finalidade",
+      "ordem": 2,
+      "titulo": "Para que usamos",
+      "texto": "Os dados servem apenas para responder ao pedido de diagnóstico e entrar em contato sobre ele.",
+      "provisorio": true
+    },
+    {
+      "slug": "direitos",
+      "ordem": 3,
+      "titulo": "Seus direitos",
+      "texto": "Você pode pedir acesso, correção ou exclusão dos seus dados pelo e-mail de contato da ITEP Jr.",
+      "provisorio": true
+    }
+  ]
+}

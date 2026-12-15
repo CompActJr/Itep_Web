@@ -1,0 +1,50 @@
+{
+  "slug": "catalogo",
+  "seo": {
+    "titulo": "Serviços",
+    "descricao": "Cinco frentes de consultoria e 19 serviços sob medida da ITEP Jr."
+  },
+  "indice": {
+    "titulo": "Nossas soluções",
+    "apoio": "Cinco frentes de consultoria e {n} serviços sob medida.",
+    "acaoPrincipal": "Agendar diagnóstico gratuito",
+    "acaoServicos": "Ver os {n} serviços",
+    "mapaRotulo": "Mapa das soluções",
+    "solucoesRotulo": "soluções",
+    "servicosRotulo": "serviços",
+    "indiceRotulo": "Índice das soluções",
+    "verSolucao": "Ver a solução",
+    "cartao": {
+      "titulo": "Não sabe qual escolher?",
+      "apoio": "Comece pelo gargalo da sua empresa.",
+      "acao": "Ver os gargalos"
+    }
+  },
+  "solucao": {
+    "doresRotulo": "Para empresas que:",
+    "chamada": "Reconhece a sua empresa?",
+    "verCompleta": "Ver descrição completa",
+    "servicosTitulo": "Serviços",
+    "verFerramentas": "Ver todas as ferramentas",
+    "mudaTitulo": "O que muda na prática",
+    "mudaApoio": "Gargalos que esta solução resolve e o que fica nas suas mãos.",
+    "outrasTitulo": "Outras soluções",
+    "acaoPrincipal": "Agendar diagnóstico gratuito",
+    "acaoServicos": "Ver os {n} serviços",
+    "servicosRotulo": "serviços",
+    "resolver": "Quero resolver isso",
+    "verServico": "Ver o serviço"
+  },
+  "servico": {
+    "trilhaServicos": "Serviços",
+    "ferramentasTitulo": "Ferramentas e entregas",
+    "ferramentasApoio": "O que a equipe aplica neste serviço (lista não exaustiva).",
+    "descricaoPendente": "Escopo, etapas e prazo deste serviço em detalhe chegam em breve. Enquanto isso, o diagnóstico gratuito mostra como ele se aplica à sua empresa.",
+    "parteDe": "Parte da solução",
+    "gargalosTitulo": "Gargalos que este serviço ajuda a resolver",
+    "outrosTitulo": "Outros serviços da solução",
+    "acaoPrincipal": "Agendar diagnóstico gratuito",
+    "acaoSolucao": "Ver a solução completa",
+    "resolver": "Quero resolver isso"
+  }
+}

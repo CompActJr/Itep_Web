@@ -1,0 +1,57 @@
+{
+  "slug": "contato",
+  "seo": {
+    "titulo": "Contato",
+    "descricao": "Agende um diagnóstico gratuito com a ITEP Jr. ou fale pelo WhatsApp."
+  },
+  "titulo": "Contato",
+  "apoio": "Conte o desafio da sua empresa. O diagnóstico é gratuito e a equipe responde em horário comercial.",
+  "canais": {
+    "titulo": "Outros canais",
+    "whatsapp": "WhatsApp",
+    "email": "E-mail",
+    "horario": "Atendimento",
+    "endereco": "Onde estamos"
+  },
+  "formulario": {
+    "campos": {
+      "nome": "Nome",
+      "empresa": "Empresa",
+      "whatsapp": "WhatsApp",
+      "email": "E-mail",
+      "gargalo": "Principal gargalo",
+      "mensagem": "Conte em poucas palavras (opcional)"
+    },
+    "placeholders": {
+      "whatsapp": "(55) 99999-9999",
+      "email": "voce@empresa.com"
+    },
+    "outroDesafio": "Outro desafio",
+    "consentimento": {
+      "antes": "Autorizo a ITEP Jr. a entrar em contato e concordo com a ",
+      "link": "Política de Privacidade",
+      "depois": "."
+    },
+    "enviar": "Solicitar diagnóstico gratuito",
+    "enviando": "Enviando pedido",
+    "erroEnvio": "Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.",
+    "erros": {
+      "nome": "Informe seu nome.",
+      "empresa": "Informe o nome da empresa.",
+      "whatsapp": "Informe um WhatsApp com DDD.",
+      "email": "Informe um e-mail válido.",
+      "gargalo": "Escolha o principal gargalo.",
+      "mensagem": "Use até 600 caracteres.",
+      "consentimento": "Precisamos da sua autorização para entrar em contato."
+    },
+    "sucesso": {
+      "titulo": "Pedido recebido, {nome}.",
+      "texto": "A equipe responde em horário comercial, de segunda a sexta, das 8h às 18h.",
+      "protocolo": "Protocolo",
+      "gargalo": "Gargalo",
+      "whatsapp": "Agilizar pelo WhatsApp",
+      "whatsappMensagem": "Olá, ITEP Jr.! Sou {nome}, da {empresa}. Enviei o pedido {protocolo} pelo site sobre: {gargalo}.",
+      "novo": "Enviar outro pedido"
+    }
+  }
+}

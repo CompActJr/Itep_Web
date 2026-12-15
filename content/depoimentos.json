@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "marcelo",
+    "ordem": 1,
+    "pessoa": "Marcelo Goñi",
+    "cargo": null,
+    "empresa": "Louregoni Móveis Planejados",
+    "citacao": "Eu brinco que contrataria todos.",
+    "resumo": "Destacou a rapidez da equipe e um grau de responsabilidade acima da média do mercado."
+  },
+  {
+    "slug": "patricia",
+    "ordem": 2,
+    "pessoa": "Patricia de Oliveira",
+    "cargo": null,
+    "empresa": "Ora Pois Café",
+    "citacao": null,
+    "resumo": "Ressaltou o profissionalismo que a surpreendeu e o olhar de fora que gerou mudança real, com resultados concretos."
+  },
+  {
+    "slug": "fernanda",
+    "ordem": 3,
+    "pessoa": "Fernanda Winckler",
+    "cargo": "Gestora",
+    "empresa": "Safira",
+    "citacao": null,
+    "resumo": "Contou a jornada que começou em uma mentoria gratuita e terminou com ideias transformadas em gestão aplicada."
+  }
+]
