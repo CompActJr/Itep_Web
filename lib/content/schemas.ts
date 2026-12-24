@@ -234,12 +234,14 @@ export const materialSchema = itemBase.extend({
   servico: slugSchema,
 })
 
-/** Membros da equipe (página prevista na Fase 2). */
+/** Membros da equipe, agrupados por `diretoria` (slug de um tópico em `quem-somos.json`, diretorias.itens). */
 export const membroSchema = itemBase.extend({
   nome: texto,
   cargo: texto,
-  diretoria: z.string().nullable(),
-  foto: caminhoImagemSchema.nullable(),
+  /** Slug do tópico do Quem Somos a que o membro pertence (ex.: presidente, marketing). */
+  diretoria: slugSchema.nullable(),
+  /** `null` enquanto a ITEP não enviar o retrato (o card mostra o espaço reservado). */
+  foto: imagemSchema.nullable(),
   linkedin: z.url().nullable(),
 })
 
@@ -270,8 +272,8 @@ export const homeSchema = documentoBase.extend({
   gargalos: z.object({
     titulo: texto,
     apoio: texto,
-    atalhosRotulo: texto,
-    todosServicos: texto,
+    /** Botão sob o seletor: leva à página de Serviços (soluções e catálogo completo). */
+    conhecaServicos: texto,
     painel: z.object({
       solucaoSingular: texto,
       solucaoPlural: texto,
@@ -369,6 +371,27 @@ export const quemSomosSchema = documentoBase.extend({
   introducao: texto,
   acoes: z.object({ agendar: texto, valores: texto, conhecer: texto }),
   equipe: imagemSchema.extend({ legenda: texto }),
+  /** Seção "Nossa cultura": apoio e parágrafos separados por linha em branco. */
+  cultura: z.object({
+    titulo: texto,
+    apoio: texto,
+    texto: texto,
+    /** `true` = texto de exemplo, ainda sem aprovação da ITEP Jr. */
+    provisorio: z.boolean(),
+  }),
+  /**
+   * Seção "Quem somos": os tópicos (diretorias) do time. Os membros ficam em content/membros.json (ou na
+   * coleção `membros` na Fase 2) e apontam para o slug do tópico no campo `diretoria`.
+   */
+  diretorias: z.object({
+    titulo: texto,
+    apoio: texto,
+    /** Nome curto da foto reservada do membro (aparece no espaço reservado). */
+    rotuloFoto: texto,
+    /** Cena e tamanho da foto do membro (vai no title do espaço reservado). */
+    especificacaoFoto: texto,
+    itens: z.array(itemBase.extend({ nome: texto, resumo: texto })),
+  }),
   tripulacao: z.object({ titulo: texto, fotos: z.array(fotoDaTripulacaoSchema) }),
   diferencial: z.object({
     titulo: texto,

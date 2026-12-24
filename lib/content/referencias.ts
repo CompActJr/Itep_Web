@@ -1,4 +1,4 @@
-import type { Case, Cliente, Gargalo, Home, Material, Portfolio, Servico, Solucao } from './schemas'
+import type { Case, Cliente, Gargalo, Home, Membro, Material, Portfolio, QuemSomos, Servico, Solucao } from './schemas'
 
 export interface ConteudoParaConferir {
   readonly solucoes: readonly Solucao[]
@@ -7,8 +7,10 @@ export interface ConteudoParaConferir {
   readonly cases: readonly Case[]
   readonly clientes: readonly Cliente[]
   readonly materiais: readonly Material[]
+  readonly membros: readonly Membro[]
   readonly portfolio: Portfolio
   readonly home: Home
+  readonly quemSomos: QuemSomos
 }
 
 /**
@@ -32,6 +34,8 @@ export function conferirReferencias(conteudo: ConteudoParaConferir): string[] {
   repetidos('cases.json', conteudo.cases)
   repetidos('clientes.json', conteudo.clientes)
   repetidos('materiais.json', conteudo.materiais)
+  repetidos('membros.json', conteudo.membros)
+  repetidos('quem-somos.json > diretorias.itens', conteudo.quemSomos.diretorias.itens)
 
   const solucoes = conjunto(conteudo.solucoes)
   const servicos = conjunto(conteudo.servicos)
@@ -66,6 +70,16 @@ export function conferirReferencias(conteudo: ConteudoParaConferir): string[] {
   for (const solucao of conteudo.solucoes) {
     if (!conteudo.servicos.some((servico) => servico.solucao === solucao.slug)) {
       problemas.push(`solucoes.json > ${solucao.slug}: nenhum serviço aponta para esta solução`)
+    }
+  }
+  const diretorias = conjunto(conteudo.quemSomos.diretorias.itens)
+  for (const membro of conteudo.membros) {
+    if (membro.diretoria && !diretorias.has(membro.diretoria))
+      falta(`membros.json > ${membro.slug}`, 'diretoria', membro.diretoria)
+  }
+  for (const diretoria of conteudo.quemSomos.diretorias.itens) {
+    if (!conteudo.membros.some((membro) => membro.diretoria === diretoria.slug)) {
+      problemas.push(`quem-somos.json > diretorias.${diretoria.slug}: nenhum membro aponta para esta diretoria`)
     }
   }
   return problemas

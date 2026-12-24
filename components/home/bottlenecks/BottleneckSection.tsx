@@ -1,17 +1,18 @@
 'use client'
 
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
+import Link from 'next/link'
 import { useRef } from 'react'
-import type { Gargalo, Home, Solucao } from '@/lib/content/schemas'
+import type { Gargalo, Home } from '@/lib/content/schemas'
+import { ROTAS } from '@/lib/rotas'
 import { COARSE_POINTER_QUERY, useMediaQuery } from '@/lib/useMediaQuery'
 import { BottleneckSelector } from './BottleneckSelector'
 import { DeliverablePanel } from './DeliverablePanel'
-import { SolutionShortcuts } from './SolutionShortcuts'
 
 interface BottleneckSectionProps {
   readonly textos: Home['gargalos']
   readonly gargalos: readonly Gargalo[]
-  readonly solucoes: readonly Solucao[]
   /** slug -> nome de cada serviço, para a linha "Solução da ITEP Jr.: ..." do painel. */
   readonly nomesDosServicos: Readonly<Record<string, string>>
 }
@@ -19,11 +20,11 @@ interface BottleneckSectionProps {
 /**
  * Seção de gargalos. Ao entrar na tela, uma lâmina azul-marinho cresce até ocupar
  * toda a largura (scaleX + opacity, só GPU) e o ambiente vira azul profundo.
- * Também é a porta das soluções (a seção "Nossas soluções" virou a linha de atalhos), então a Home
- * tem um caminho só do problema à solução. No celular os atalhos vêm depois do painel, para o seletor
- * continuar colado ao resultado; no desktop ficam sob o seletor.
+ * Fecha com um botão só, que leva à página de Serviços (onde estão as soluções e o catálogo completo).
+ * No celular ele vem depois do painel, para o seletor continuar colado ao resultado; no desktop fica
+ * sob o seletor.
  */
-export function BottleneckSection({ textos, gargalos, solucoes, nomesDosServicos }: BottleneckSectionProps) {
+export function BottleneckSection({ textos, gargalos, nomesDosServicos }: BottleneckSectionProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const reduceMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start 0.98', 'start 0.2'] })
@@ -72,12 +73,15 @@ export function BottleneckSection({ textos, gargalos, solucoes, nomesDosServicos
           <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <DeliverablePanel gargalos={gargalos} nomesDosServicos={nomesDosServicos} textos={textos.painel} />
           </div>
-          <SolutionShortcuts
-            solucoes={solucoes}
-            rotulo={textos.atalhosRotulo}
-            todosServicos={textos.todosServicos}
-            className="lg:col-start-1 lg:row-start-2 lg:self-start"
-          />
+          <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
+            <Link
+              href={ROTAS.servicos}
+              className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-white/8 px-4 text-sm font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-white/15 hover:ring-white/30"
+            >
+              {textos.conhecaServicos}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </motion.div>
     </section>

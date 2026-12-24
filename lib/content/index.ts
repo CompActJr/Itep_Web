@@ -135,3 +135,8 @@ export const getGargalosDaSolucao = cache(async (slugDaSolucao: string): Promise
 export const getGargalosDoServico = cache(async (slugDoServico: string): Promise<readonly Gargalo[]> =>
   (await getGargalos()).filter((item) => item.servicos.includes(slugDoServico)),
 )
+
+/** Membros de um tópico (diretoria) do Quem Somos, na ordem do catálogo. */
+export const getMembrosDaDiretoria = cache(async (slugDaDiretoria: string): Promise<readonly Membro[]> =>
+  (await getMembros()).filter((item) => item.diretoria === slugDaDiretoria),
+)
