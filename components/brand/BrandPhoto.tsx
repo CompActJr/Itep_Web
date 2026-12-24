@@ -29,6 +29,8 @@ interface BrandPhotoProps {
   readonly caption?: string | null
   readonly priority?: boolean
   readonly style?: CSSProperties
+  /** `sizes` do next/image quando a moldura é menor que a da página (ex.: cards de membros). */
+  readonly sizes?: string
 }
 
 /**
@@ -49,6 +51,7 @@ export function BrandPhoto({
   caption,
   priority = false,
   style,
+  sizes,
 }: BrandPhotoProps) {
   if (!src) {
     return (
@@ -82,7 +85,7 @@ export function BrandPhoto({
         // Sem dimensões conhecidas a foto preenche a moldura (a proporção vem do className)
         {...(width && height ? { width, height } : { fill: true })}
         priority={priority}
-        sizes="(min-width: 1024px) 620px, 100vw"
+        sizes={sizes ?? '(min-width: 1024px) 620px, 100vw'}
         className={cn(
           'size-full object-cover',
           filter === 'azul' && 'opacity-90 mix-blend-luminosity grayscale',

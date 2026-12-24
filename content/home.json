@@ -59,8 +59,7 @@
   "gargalos": {
     "titulo": "Qual é o seu principal gargalo?",
     "apoio": "Escolha um e veja o entregável que a ITEP Jr. coloca nas suas mãos.",
-    "atalhosRotulo": "Ou comece pela área:",
-    "todosServicos": "Todos os serviços",
+    "conhecaServicos": "Conheça nossos serviços",
     "painel": {
       "solucaoSingular": "Solução da ITEP Jr.: ",
       "solucaoPlural": "Soluções da ITEP Jr.: ",
