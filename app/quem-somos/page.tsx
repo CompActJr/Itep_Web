@@ -1,20 +1,14 @@
 import { ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
-import {
-  AboutCollage,
-  AboutIntro,
-  CrewPhotos,
-  Differentials,
-  RecruitmentCard,
-  ValuesPanel,
-} from '@/components/about/About'
-import { TeamTopics } from '@/components/about/TeamTopics'
+import { RecruitmentCard } from '@/components/blocos/RecruitmentCard'
 import { Squiggle } from '@/components/brand/Squiggle'
 import { ProofSection } from '@/components/home/proof/ProofSection'
 import { CtaBand } from '@/components/layout/CtaBand'
 import { HERO_GRADIENT } from '@/components/layout/heroGradient'
 import { PageHero } from '@/components/layout/PageHero'
 import { SectionLink } from '@/components/layout/SectionLink'
+import { AboutCollage, AboutIntro, CrewPhotos, Differentials, ValuesPanel } from '@/components/quem-somos/About'
+import { TeamTopics } from '@/components/quem-somos/TeamTopics'
 import { buttonClass } from '@/components/ui/Button'
 import { ProvisionalBadge } from '@/components/ui/ProvisionalBadge'
 import { RichText } from '@/components/ui/RichText'

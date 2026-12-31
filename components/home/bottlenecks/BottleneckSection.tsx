@@ -4,11 +4,11 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'fr
 import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import { useRef } from 'react'
+import { BottleneckSelector } from '@/components/blocos/gargalos/BottleneckSelector'
+import { DeliverablePanel } from '@/components/blocos/gargalos/DeliverablePanel'
 import type { Gargalo, Home } from '@/lib/content/schemas'
 import { ROTAS } from '@/lib/rotas'
 import { COARSE_POINTER_QUERY, useMediaQuery } from '@/lib/useMediaQuery'
-import { BottleneckSelector } from './BottleneckSelector'
-import { DeliverablePanel } from './DeliverablePanel'
 
 interface BottleneckSectionProps {
   readonly textos: Home['gargalos']
@@ -75,7 +75,7 @@ export function BottleneckSection({ textos, gargalos, nomesDosServicos }: Bottle
           </div>
           <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
             <Link
-              href={ROTAS.servicos}
+              href={ROTAS.solucoes}
               className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-white/8 px-4 text-sm font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-white/15 hover:ring-white/30"
             >
               {textos.conhecaServicos}

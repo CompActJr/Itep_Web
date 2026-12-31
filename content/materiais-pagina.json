@@ -1,0 +1,21 @@
+{
+  "slug": "materiais",
+  "seo": {
+    "titulo": "Materiais gratuitos",
+    "descricao": "Planilhas e e-book da ITEP Jr. sobre preço de venda, fluxo de caixa e gestão estratégica."
+  },
+  "titulo": "Materiais gratuitos",
+  "apoio": "Planilhas e e-book da ITEP Jr. para organizar o preço, o caixa e a estratégia da sua empresa.",
+  "tipos": {
+    "planilha": "Planilha",
+    "ebook": "E-book"
+  },
+  "lista": {
+    "titulo": "Escolha um material",
+    "verServico": "Serviço relacionado: {nome}"
+  },
+  "linkDaHome": "Ver todos os materiais",
+  "formularioConectado": false,
+  "avisoDesconectado": "Material em breve. O formulário ainda não está conectado: nada é enviado nem guardado.",
+  "provisorio": true
+}

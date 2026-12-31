@@ -1,27 +1,19 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { SolutionIcon } from '@/components/brand/IconTile'
+import { DiagnosticLink } from '@/components/catalogo/DiagnosticLink'
+import { OtherSolutions } from '@/components/catalogo/solucao/OtherSolutions'
+import { ServiceBlocks } from '@/components/catalogo/solucao/ServiceBlocks'
+import { SolutionBottlenecks } from '@/components/catalogo/solucao/SolutionBottlenecks'
+import { SolutionPains } from '@/components/catalogo/solucao/SolutionPains'
+import { SolutionMedallion } from '@/components/catalogo/SolutionMedallion'
 import { CtaBand } from '@/components/layout/CtaBand'
 import { PageHero } from '@/components/layout/PageHero'
-import { SolutionMedallion } from '@/components/paginas/SolutionMedallion'
-import { DiagnosticLink } from '@/components/solucao/DiagnosticLink'
-import { PracticeSheet } from '@/components/solucao/PracticeSheet'
-import { ServiceCards } from '@/components/solucao/ServiceCards'
-import { SolutionPains } from '@/components/solucao/SolutionPains'
 import { buttonClass } from '@/components/ui/Button'
-import { mapaNomesDosServicos } from '@/lib/catalogo'
-import {
-  getCatalogo,
-  getGargalosDaSolucao,
-  getHome,
-  getServicos,
-  getServicosDaSolucao,
-  getSolucaoBySlug,
-  getSolucoes,
-} from '@/lib/content'
-import { ROTAS, rotaSolucao } from '@/lib/rotas'
+import { mapaGargalosDoServico } from '@/lib/catalogo'
+import { getCatalogo, getGargalos, getServicosDaSolucao, getSolucaoBySlug, getSolucoes } from '@/lib/content'
+import { ROTAS } from '@/lib/rotas'
 import { preencher } from '@/lib/text'
 
 export const runtime = 'nodejs'
@@ -43,31 +35,30 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 /**
- * Página de uma solução: o slide "PARA EMPRESAS QUE" + "SERVIÇOS" do portfólio, os gargalos da Home que ela
- * resolve (com atalho para o formulário já preenchido) e as outras soluções.
- * Abre com o medalhão da solução sobre a lâmina da marca; o "O que muda na prática" usa o painel da Home.
+ * Página de uma solução (segundo e último nível do catálogo): o slide "PARA EMPRESAS QUE" do portfólio, os
+ * serviços da solução em blocos expansíveis (cada um com âncora própria, /solucoes/<solução>#<serviço>), os
+ * gargalos que ela resolve numa linha (o painel Antes/Depois fica só na Home) e as outras soluções.
  */
 export default async function SolucaoPage({ params }: PageProps) {
   const { slug } = await params
   const solucao = await getSolucaoBySlug(slug)
   if (!solucao) notFound()
 
-  const [catalogo, home, solucoes, todosOsServicos, servicos, gargalos] = await Promise.all([
+  const [catalogo, solucoes, servicos, todosOsGargalos] = await Promise.all([
     getCatalogo(),
-    getHome(),
     getSolucoes(),
-    getServicos(),
     getServicosDaSolucao(slug),
-    getGargalosDaSolucao(slug),
+    getGargalos(),
   ])
   const textos = catalogo.solucao
+  const gargalos = todosOsGargalos.filter((gargalo) => gargalo.solucao === slug)
   const outras = solucoes.filter((item) => item.slug !== solucao.slug)
 
   return (
     <>
       <PageHero
         title={solucao.nome}
-        crumbs={[{ label: catalogo.servico.trilhaServicos, href: ROTAS.servicos }, { label: solucao.nomeCurto }]}
+        crumbs={[{ label: catalogo.indice.trilha, href: ROTAS.solucoes }, { label: solucao.nomeCurto }]}
         badge={<SolutionIcon icon={solucao.icone} className="size-14 ring-4 ring-white/15 md:size-20" />}
         lead={<p className="m-0">{solucao.resumo}</p>}
         aside={
@@ -93,48 +84,18 @@ export default async function SolucaoPage({ params }: PageProps) {
 
       <SolutionPains solucao={solucao} textos={textos} />
 
-      <ServiceCards
+      <ServiceBlocks
         servicos={servicos}
+        gargalosPorServico={mapaGargalosDoServico(servicos, todosOsGargalos)}
+        gargaloDaSolucao={gargalos[0]?.slug}
         titulo={textos.servicosTitulo}
-        verFerramentas={textos.verFerramentas}
-        verServico={textos.verServico}
+        apoio={textos.servicosApoio}
+        textos={catalogo.servico}
       />
 
-      {gargalos.length > 0 ? (
-        <PracticeSheet
-          gargalos={gargalos}
-          titulo={textos.mudaTitulo}
-          apoio={textos.mudaApoio}
-          resolver={textos.resolver}
-          painel={home.gargalos.painel}
-          nomesDosServicos={mapaNomesDosServicos(todosOsServicos)}
-        />
-      ) : null}
+      <SolutionBottlenecks gargalos={gargalos} textos={textos} />
 
-      <section aria-labelledby="outras-titulo" className="bg-white py-[clamp(48px,5vw,80px)]">
-        <div className="container-site flex flex-col gap-5">
-          <h2 id="outras-titulo" className="m-0 font-sans text-sm font-bold tracking-[0.08em] text-ink-600 uppercase">
-            {textos.outrasTitulo}
-          </h2>
-          <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
-            {outras.map((item) => (
-              <li key={item.slug} className="flex">
-                <Link
-                  href={rotaSolucao(item.slug)}
-                  className="group flex w-full items-center gap-3 rounded-[20px] bg-paper p-3 pr-4 transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-sky-100"
-                >
-                  <SolutionIcon icon={item.icone} className="size-11" />
-                  <span className="flex-1 text-[15px] leading-snug font-semibold text-petrol-900">{item.nome}</span>
-                  <ArrowUpRight
-                    className="size-4 shrink-0 text-azul-700 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <OtherSolutions solucoes={outras} titulo={textos.outrasTitulo} />
 
       <CtaBand />
     </>

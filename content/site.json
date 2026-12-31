@@ -44,7 +44,7 @@
       "slug": "solucoes",
       "ordem": 1,
       "rotulo": "Soluções",
-      "href": "/servicos"
+      "href": "/solucoes"
     },
     {
       "slug": "diagnostico",
@@ -68,7 +68,7 @@
       "slug": "materiais",
       "ordem": 5,
       "rotulo": "Materiais",
-      "href": "/#materiais"
+      "href": "/materiais"
     }
   ],
   "menu": {
@@ -105,10 +105,10 @@
         "href": "/quem-somos"
       },
       {
-        "slug": "servicos",
+        "slug": "solucoes",
         "ordem": 2,
-        "rotulo": "Serviços",
-        "href": "/servicos"
+        "rotulo": "Soluções",
+        "href": "/solucoes"
       },
       {
         "slug": "portfolio",
@@ -188,7 +188,7 @@
         "icone": "camadas",
         "titulo": "Conhecer as soluções",
         "texto": "{solucoes} frentes de consultoria e {servicos} serviços sob medida.",
-        "href": "/servicos"
+        "href": "/solucoes"
       },
       {
         "slug": "whatsapp",
