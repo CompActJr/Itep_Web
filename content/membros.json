@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "slug": "integrante-1",
+    "ordem": 1,
+    "nome": "Integrante 1",
+    "cargo": "Presidente",
+    "diretoria": "presidente",
+    "foto": null,
+    "linkedin": null
+  },
+  {
+    "slug": "integrante-2",
+    "ordem": 1,
+    "nome": "Integrante 2",
+    "cargo": "Diretor(a) de Marketing",
+    "diretoria": "marketing",
+    "foto": null,
+    "linkedin": null
+  },
+  {
+    "slug": "integrante-3",
+    "ordem": 2,
+    "nome": "Integrante 3",
+    "cargo": "Membro de Marketing",
+    "diretoria": "marketing",
+    "foto": null,
+    "linkedin": null
+  },
+  {
+    "slug": "integrante-4",
+    "ordem": 1,
+    "nome": "Integrante 4",
+    "cargo": "Diretor(a) Comercial",
+    "diretoria": "comercial",
+    "foto": null,
+    "linkedin": null
+  },
+  {
+    "slug": "integrante-5",
+    "ordem": 2,
+    "nome": "Integrante 5",
+    "cargo": "Membro Comercial",
+    "diretoria": "comercial",
+    "foto": null,
+    "linkedin": null
+  },
+  {
+    "slug": "integrante-6",
+    "ordem": 1,
+    "nome": "Integrante 6",
+    "cargo": "Diretor(a) de Projetos",
+    "diretoria": "projetos",
+    "foto": null,
+    "linkedin": null
+  },
+  {
+    "slug": "integrante-7",
+    "ordem": 2,
+    "nome": "Integrante 7",
+    "cargo": "Membro de Projetos",
+    "diretoria": "projetos",
+    "foto": null,
+    "linkedin": null
+  },
+  {
+    "slug": "integrante-8",
+    "ordem": 3,
+    "nome": "Integrante 8",
+    "cargo": "Membro de Projetos",
+    "diretoria": "projetos",
+    "foto": null,
+    "linkedin": null
+  }
+]

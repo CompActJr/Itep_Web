@@ -19,7 +19,6 @@ import {
   getQuemSomos,
   getServicos,
   getSite,
-  getSolucoes,
 } from '@/lib/content'
 import { resolverMetricas } from '@/lib/metricas'
 
@@ -31,38 +30,26 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Jornada da Home: decolagem -> prova (números + clientes) -> gargalos (com os atalhos das soluções) ->
- * como funciona o diagnóstico -> quem somos -> um depoimento e os cases -> materiais -> formulário.
- * A Home só resume; o detalhe mora nas páginas de Serviços, de cada solução, Quem Somos e Portfólio.
+ * Jornada da Home: decolagem -> prova (números + clientes) -> gargalos (com o botão para a página de
+ * Serviços) -> como funciona o diagnóstico -> quem somos -> um depoimento e os cases -> materiais ->
+ * formulário. A Home só resume; o detalhe mora nas páginas de Serviços, de cada solução, Quem Somos e
+ * Portfólio.
  */
 export default async function HomePage() {
-  const [
-    site,
-    home,
-    quemSomos,
-    gargalos,
-    solucoes,
-    servicos,
-    cases,
-    depoimentos,
-    clientes,
-    materiais,
-    materiaisPagina,
-    contato,
-  ] = await Promise.all([
-    getSite(),
-    getHome(),
-    getQuemSomos(),
-    getGargalos(),
-    getSolucoes(),
-    getServicos(),
-    getCases(),
-    getDepoimentos(),
-    getClientes(),
-    getMateriais(),
-    getMateriaisPagina(),
-    getContato(),
-  ])
+  const [site, home, quemSomos, gargalos, servicos, cases, depoimentos, clientes, materiais, materiaisPagina, contato] =
+    await Promise.all([
+      getSite(),
+      getHome(),
+      getQuemSomos(),
+      getGargalos(),
+      getServicos(),
+      getCases(),
+      getDepoimentos(),
+      getClientes(),
+      getMateriais(),
+      getMateriaisPagina(),
+      getContato(),
+    ])
 
   return (
     <>
@@ -77,12 +64,7 @@ export default async function HomePage() {
           rotuloLogo: site.interface.logoDe,
         }}
       />
-      <BottleneckSection
-        textos={home.gargalos}
-        gargalos={gargalos}
-        solucoes={solucoes}
-        nomesDosServicos={mapaNomesDosServicos(servicos)}
-      />
+      <BottleneckSection textos={home.gargalos} gargalos={gargalos} nomesDosServicos={mapaNomesDosServicos(servicos)} />
       <DiagnosticFlow textos={home.comoFunciona} />
       <AboutSummary textos={home.quemSomos} foto={quemSomos.equipe} />
       <StoriesSection textos={home.cases} cases={cases} depoimentos={depoimentos} />

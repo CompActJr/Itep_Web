@@ -130,12 +130,12 @@ no `npm run dev`. Se o arquivo quebrar alguma regra, o check (e o build) dizem q
 | `servicos.json`                                   | Os 19 serviços: nome, solução, resumo, ferramentas, descrição                    | Índice e blocos na página da solução          |
 | `catalogo.json`                                   | Textos fixos do índice, da página de solução e do bloco de serviço               | Índice e páginas de solução                   |
 | `gargalos.json`                                   | Os 7 gargalos da Home: antes, depois, entregáveis                                | Home (painel); pílulas no catálogo            |
-| `quem-somos.json`                                 | Introdução, fotos, diferenciais, valores, convite do Processo Seletivo           | Quem somos                                    |
+| `quem-somos.json`                                 | Introdução, Nossa cultura, tópicos do Quem somos, fotos, diferenciais, valores   | Quem somos                                    |
 | `portfolio.json`                                  | Textos da página Portfólio                                                       | Portfólio                                     |
 | `cases.json`, `depoimentos.json`, `clientes.json` | Cases, depoimentos e clientes (logos)                                            | Home, Portfólio                               |
 | `materiais.json`                                  | Materiais e `linkDownload`                                                       | Home e Materiais                              |
 | `materiais-pagina.json`                           | Textos da página Materiais e aviso do formulário desligado                       | Home e Materiais                              |
-| `membros.json`                                    | Membros da equipe (vazio, página prevista na Fase 2)                             | Nenhuma ainda                                 |
+| `membros.json`                                    | Membros da equipe por diretoria (protótipo: nomes e fotos de exemplo)            | Quem somos                                    |
 | `contato.json`                                    | Página Contato e todos os textos do formulário (inclusive os erros)              | Contato e Home                                |
 | `processo-seletivo.json`                          | Página do Processo Seletivo                                                      | Processo Seletivo                             |
 | `politica-de-privacidade.json`                    | Política de Privacidade                                                          | Política de Privacidade                       |

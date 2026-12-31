@@ -28,8 +28,8 @@ export const homeSchema = documentoBase.extend({
   gargalos: z.object({
     titulo: texto,
     apoio: texto,
-    atalhosRotulo: texto,
-    todosServicos: texto,
+    /** Botão sob o seletor: leva ao índice das soluções (soluções e catálogo completo). */
+    conhecaServicos: texto,
     painel: z.object({
       solucaoSingular: texto,
       solucaoPlural: texto,

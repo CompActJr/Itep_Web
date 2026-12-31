@@ -18,6 +18,44 @@
     "altura": 307,
     "legenda": "Tripulação ITEP"
   },
+  "cultura": {
+    "titulo": "Nossa cultura",
+    "apoio": "Texto de exemplo para o protótipo: aqui entra a cultura da ITEP Jr. em poucas linhas.",
+    "texto": "Texto aleatório de exemplo para a seção Nossa Cultura. Lorem ipsum dolor sit amet, consectetur adipiscing elit: a versão oficial será escrita e aprovada pela diretoria da ITEP Jr.\n\nA ITEP Jr. é movida por **inconformismo, colaboração e vontade de fazer acontecer**. Foguete não tem ré — e é essa cultura que conduz cada projeto, cada processo seletivo e cada cliente atendido pela empresa júnior.",
+    "provisorio": true
+  },
+  "diretorias": {
+    "titulo": "Quem somos",
+    "apoio": "A ITEP Jr. se organiza em quatro diretorias: Presidente, Marketing, Comercial e Projetos. Cada uma cuida de uma frente do negócio — e é essa tripulação que faz o foguete subir.",
+    "rotuloFoto": "Retrato do membro",
+    "especificacaoFoto": "retrato do membro, vertical, 800 × 1000 px",
+    "itens": [
+      {
+        "slug": "presidente",
+        "ordem": 1,
+        "nome": "Presidente",
+        "resumo": "Representa a empresa júnior, responde pela gestão estratégica e conecta todas as diretorias."
+      },
+      {
+        "slug": "marketing",
+        "ordem": 2,
+        "nome": "Marketing",
+        "resumo": "Cuida da comunicação da marca, do posicionamento e dos canais com clientes e futuros membros."
+      },
+      {
+        "slug": "comercial",
+        "ordem": 3,
+        "nome": "Comercial",
+        "resumo": "Prospecção, relacionamento com clientes e propostas: é a porta de entrada dos projetos."
+      },
+      {
+        "slug": "projetos",
+        "ordem": 4,
+        "nome": "Projetos",
+        "resumo": "Executa os projetos contratados e garante que o diagnóstico vire resultado para o cliente."
+      }
+    ]
+  },
   "tripulacao": {
     "titulo": "Tripulação ITEP",
     "fotos": [
