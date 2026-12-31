@@ -3,7 +3,16 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { ArrowRight, ChevronDown, CircleCheck, LoaderCircle } from 'lucide-react'
 import Link from 'next/link'
-import { type ComponentPropsWithoutRef, forwardRef, type ReactNode, useEffect, useId, useMemo, useState } from 'react'
+import {
+  type ComponentPropsWithoutRef,
+  forwardRef,
+  type ReactNode,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { type FieldError, useForm } from 'react-hook-form'
 import { WhatsAppGlyph } from '@/components/brand/SocialIcons'
 import { useGargalo, useSite } from '@/components/providers/SiteProvider'
@@ -19,6 +28,7 @@ import {
   type RespostaFormulario,
 } from '@/lib/formularios'
 import { linkWhatsapp, preencher } from '@/lib/text'
+import { useHydrated } from '@/lib/useHydrated'
 
 interface ContactFormProps {
   readonly textos: FormularioContatoTextos
@@ -31,12 +41,13 @@ type Sucesso = { readonly protocolo: string; readonly pedido: PedidoDeContato }
 
 /**
  * Formulário de diagnóstico (Home, #diagnostico) e de contato (/contato).
- * Envia para /api/contato, que só valida com o mesmo schema e responde OK: nada é enviado nem guardado
- * ainda (ver README, "Formulários").
+ * Envia para /api/contato, que valida com o mesmo schema e manda o pedido por e-mail (ver README,
+ * "Formulários").
  */
 export function ContactForm({ textos, gargalos, labelledBy }: ContactFormProps) {
   const site = useSite()
   const { selected } = useGargalo()
+  const hydrated = useHydrated()
   const [state, setState] = useState<EstadoEnvio<Sucesso>>({ status: 'idle' })
   const slugs = useMemo(() => gargalos.map((gargalo) => gargalo.slug), [gargalos])
   const schema = useMemo(() => criarSchemaContato(textos.erros, slugs), [textos.erros, slugs])
@@ -56,6 +67,7 @@ export function ContactForm({ textos, gargalos, labelledBy }: ContactFormProps) 
     gargalo,
     mensagem: '',
     consentimento: false,
+    assunto: '',
   })
 
   const {
@@ -118,6 +130,11 @@ export function ContactForm({ textos, gargalos, labelledBy }: ContactFormProps) 
       aria-labelledby={labelledBy}
       className="flex flex-col gap-5 rounded-[32px] bg-white p-[clamp(20px,3vw,36px)] shadow-[0_40px_80px_-48px_rgb(12_63_81/0.55)] ring-1 ring-line"
     >
+      {/* Campo-armadilha contra robôs: fora da tela, da tabulação e do leitor de tela (ver lib/formularios.ts) */}
+      <div aria-hidden="true" className="absolute -left-[9999px]">
+        <input type="text" tabIndex={-1} autoComplete="off" {...register('assunto')} />
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={campos.nome} error={errors.nome}>
           {(props) => <TextInput {...props} autoComplete="name" {...register('nome')} />}
@@ -212,7 +229,8 @@ export function ContactForm({ textos, gargalos, labelledBy }: ContactFormProps) 
         </p>
       ) : null}
 
-      <Button type="submit" variant="primary" size="lg" disabled={submitting} className="w-full">
+      {/* Antes da hidratação o navegador enviaria o formulário sozinho, com os dados pessoais na URL */}
+      <Button type="submit" variant="primary" size="lg" disabled={submitting || !hydrated} className="w-full">
         {submitting ? <LoaderCircle className="size-5 animate-spin" aria-hidden="true" /> : null}
         {submitting ? textos.enviando : textos.enviar}
         {submitting ? null : <ArrowRight className="size-[18px]" aria-hidden="true" />}
@@ -277,6 +295,15 @@ interface SuccessCardProps {
 }
 
 function SuccessCard({ textos, protocolo, pedido, rotuloDoGargalo, whatsappNumero, onReset }: SuccessCardProps) {
+  const cartaoRef = useRef<HTMLDivElement>(null)
+  const tituloRef = useRef<HTMLHeadingElement>(null)
+
+  // O cartão é bem mais baixo que o formulário: sem isto a confirmação ficaria acima da tela, e o foco se perderia
+  useEffect(() => {
+    tituloRef.current?.focus({ preventScroll: true })
+    cartaoRef.current?.scrollIntoView({ block: 'start' })
+  }, [])
+
   const primeiroNome = pedido.nome.split(' ')[0] ?? pedido.nome
   const mensagem = preencher(textos.whatsappMensagem, {
     nome: pedido.nome,
@@ -287,14 +314,19 @@ function SuccessCard({ textos, protocolo, pedido, rotuloDoGargalo, whatsappNumer
 
   return (
     <div
+      ref={cartaoRef}
       role="status"
-      className="flex flex-col items-start gap-5 rounded-[32px] bg-white p-[clamp(24px,3vw,40px)] shadow-[0_40px_80px_-48px_rgb(12_63_81/0.55)] ring-1 ring-line"
+      className="flex scroll-mt-[calc(var(--nav-h)+16px)] flex-col items-start gap-5 rounded-[32px] bg-white p-[clamp(24px,3vw,40px)] shadow-[0_40px_80px_-48px_rgb(12_63_81/0.55)] ring-1 ring-line"
     >
       <span className="flex size-14 items-center justify-center rounded-2xl bg-sky-100 text-azul-700">
         <CircleCheck className="size-8" aria-hidden="true" />
       </span>
       <div className="flex flex-col gap-2">
-        <h3 className="m-0 text-[clamp(24px,2.4vw,32px)] leading-tight font-bold tracking-[-0.015em]">
+        <h3
+          ref={tituloRef}
+          tabIndex={-1}
+          className="m-0 text-[clamp(24px,2.4vw,32px)] leading-tight font-bold tracking-[-0.015em] outline-none"
+        >
           {preencher(textos.titulo, { nome: primeiroNome })}
         </h3>
         <p className="m-0 text-[15px] leading-relaxed text-ink-600">{textos.texto}</p>

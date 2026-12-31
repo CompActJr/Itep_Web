@@ -22,7 +22,8 @@ cp .env.example .env.local   # no Windows (PowerShell): Copy-Item .env.example .
 npm run dev                  # http://localhost:3000
 ```
 
-Na Fase 1 o `.env.local` só precisa de `CONTENT_SOURCE=json` (já vem assim). As variáveis do MongoDB ficam vazias.
+Na Fase 1 o `.env.local` precisa de `CONTENT_SOURCE=json` (já vem assim) e, para o formulário de contato enviar, das
+variáveis de e-mail (ver "Formulários"). As variáveis do MongoDB ficam vazias.
 
 | Comando                 | O que faz                                                                        |
 | ----------------------- | -------------------------------------------------------------------------------- |
@@ -48,7 +49,7 @@ app/                    Rotas do App Router (uma pasta por página)
   servicos/             Só redirecionamentos 301 dos endereços antigos (/servicos e /servicos/<serviço>)
   quem-somos/  portfolio/  contato/  processo-seletivo/  materiais/  politica-de-privacidade/
   not-found.tsx         Página não encontrada (404)
-  api/contato/          Recebe o formulário de contato (só valida, ver "Formulários")
+  api/contato/          Recebe o formulário de contato e envia por e-mail (ver "Formulários")
   api/materiais/        Recebe o pedido de material gratuito (só valida)
   globals.css           Tema da ITEP: cores, fontes e utilitários viram tokens do Tailwind
 components/
@@ -74,6 +75,8 @@ lib/
   content/fonte-json.ts Fonte "json": lê content/
   content/fonte-mongo.ts Fonte "mongo": lê o banco
   mongodb.ts            MongoClient reaproveitado (cache global no desenvolvimento)
+  email.ts              Envio do pedido de contato pelo Resend
+  limite.ts             Limite de envios por IP (contra spam)
   formularios.ts        Schemas dos formulários (usados no navegador e na API)
   rotas.ts  text.ts  metricas.ts  catalogo.ts  seo.ts   Utilitários
 scripts/
@@ -165,12 +168,21 @@ a foto (vazio só se ela for decorativa).
 
 ## Formulários
 
-O formulário de diagnóstico (Home e Contato) envia para `app/api/contato/route.ts`, e o de materiais para
-`app/api/materiais/route.ts`. **Na Fase 1 as duas rotas só validam com zod e respondem OK: nada é enviado nem
-guardado.** No formulário de diagnóstico, o visitante vê "Pedido recebido" e o pedido se perde. O de materiais
-fica desabilitado, com aviso, enquanto `materiais-pagina.json > formularioConectado` for `false`. Não lance o
-site em produção assim: antes do ar, ligue a rota a um destino (e-mail, CRM ou a coleção de leads da Fase 2) no
-ponto marcado com "Integração".
+O formulário de diagnóstico (Home e Contato) envia para `app/api/contato/route.ts`, que valida com zod e manda o
+pedido por e-mail pelo [Resend](https://resend.com) (`lib/email.ts`). Se o envio falhar, o visitante vê a mensagem de
+erro e o motivo fica no log do servidor. O pedido não fica guardado no site.
+
+Contra spam há um campo-armadilha invisível (`assunto`) e um limite de 20 envios a cada 10 minutos por IP
+(`lib/limite.ts`). O limite fica na memória de cada instância do servidor e depende de a hospedagem informar o IP real
+no `x-forwarded-for`; confira isso ao escolher a hospedagem.
+
+Preencha no `.env.local` (e nas variáveis de ambiente da hospedagem) `RESEND_API_KEY`, `CONTATO_EMAIL_REMETENTE` e
+`CONTATO_EMAIL_DESTINO`. **Sem elas o formulário responde com erro.** Para testar sem domínio verificado, use
+`onboarding@resend.dev` como remetente e, como destino, o e-mail da sua própria conta no Resend.
+
+O formulário de materiais envia para `app/api/materiais/route.ts`, que **só valida e responde OK: nada é enviado nem
+guardado.** Por isso ele fica desabilitado, com aviso, enquanto `materiais-pagina.json > formularioConectado` for
+`false`. Não ligue esse campo antes de dar um destino à rota.
 
 Os materiais estão como "Em breve" (`home.json > materiais.receber`) e sem `linkDownload`: os arquivos ainda não
 chegaram. Quando um material chegar, volte o rótulo do botão e preencha `linkDownload` ou ligue o formulário.

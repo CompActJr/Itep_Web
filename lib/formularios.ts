@@ -3,7 +3,7 @@ import type { FormularioContatoTextos, Home } from '@/lib/content/schemas'
 
 /**
  * Schemas dos formulários do site. O mesmo schema valida no navegador (react-hook-form) e na rota da API,
- * com as mensagens de erro vindas do conteúdo. Nenhum formulário envia nada para fora ainda (Fase 1).
+ * com as mensagens de erro vindas do conteúdo.
  */
 
 /** Valor do campo "principal gargalo" para quem não se reconhece em nenhum gargalo da lista. */
@@ -24,6 +24,8 @@ export function criarSchemaContato(erros: FormularioContatoTextos['erros'], garg
     gargalo: z.string().refine((valor) => opcoes.has(valor), erros.gargalo),
     mensagem: z.string().trim().max(600, erros.mensagem),
     consentimento: z.boolean().refine((valor) => valor, erros.consentimento),
+    /** Campo-armadilha: invisível para as pessoas, só robô preenche. Quem recusa é a rota. */
+    assunto: z.string(),
   })
 }
 
