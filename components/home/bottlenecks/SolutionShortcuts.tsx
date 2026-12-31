@@ -36,7 +36,7 @@ export function SolutionShortcuts({ solucoes, rotulo, todosServicos, className }
         ))}
         <li>
           <Link
-            href={ROTAS.servicos}
+            href={ROTAS.solucoes}
             className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-sky-300 hover:text-white"
           >
             {todosServicos}

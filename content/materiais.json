@@ -4,20 +4,26 @@
     "ordem": 1,
     "tipo": "planilha",
     "titulo": "Planilha de Formação de Preço de Venda",
-    "servico": "custeio-e-precificacao"
+    "descricao": "Junta custos e margem para você chegar a um preço de venda que se sustente.",
+    "servico": "custeio-e-precificacao",
+    "linkDownload": null
   },
   {
     "slug": "planilha-caixa",
     "ordem": 2,
     "tipo": "planilha",
     "titulo": "Planilha de Controle Diário e Análise de Fluxo de Caixa",
-    "servico": "estruturacao-financeira"
+    "descricao": "Registre entradas e saídas do dia e acompanhe a situação do caixa.",
+    "servico": "estruturacao-financeira",
+    "linkDownload": null
   },
   {
     "slug": "ebook-estrategia",
     "ordem": 3,
     "tipo": "ebook",
     "titulo": "E-book: Como Estruturar e Executar uma Gestão Estratégica",
-    "servico": "planejamento-estrategico-de-impacto"
+    "descricao": "Como organizar o planejamento estratégico e colocar as decisões em prática.",
+    "servico": "planejamento-estrategico-de-impacto",
+    "linkDownload": null
   }
 ]

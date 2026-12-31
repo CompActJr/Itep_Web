@@ -1,3 +1,4 @@
+import { IDS_DA_PAGINA_DE_SOLUCAO } from '../rotas'
 import type { Case, Cliente, Gargalo, Home, Material, Portfolio, Servico, Solucao } from './schemas'
 
 export interface ConteudoParaConferir {
@@ -62,6 +63,13 @@ export function conferirReferencias(conteudo: ConteudoParaConferir): string[] {
   const metricas = new Set(conteudo.home.prova.metricas.map((metrica) => metrica.slug))
   for (const slug of conteudo.portfolio.numeros.metricas) {
     if (!metricas.has(slug)) falta('portfolio.json > numeros.metricas', 'métrica de home.json', slug)
+  }
+  // O slug do serviço vira o id do bloco dele na página da solução (/solucoes/<solução>#<serviço>)
+  const idsFixos = new Set<string>(IDS_DA_PAGINA_DE_SOLUCAO)
+  for (const servico of conteudo.servicos) {
+    if (idsFixos.has(servico.slug)) {
+      problemas.push(`servicos.json > ${servico.slug}: slug igual a um id fixo da página da solução, escolha outro`)
+    }
   }
   for (const solucao of conteudo.solucoes) {
     if (!conteudo.servicos.some((servico) => servico.solucao === solucao.slug)) {

@@ -2,10 +2,10 @@
 
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { useRef } from 'react'
+import { BottleneckSelector } from '@/components/blocos/gargalos/BottleneckSelector'
+import { DeliverablePanel } from '@/components/blocos/gargalos/DeliverablePanel'
 import type { Gargalo, Home, Solucao } from '@/lib/content/schemas'
 import { COARSE_POINTER_QUERY, useMediaQuery } from '@/lib/useMediaQuery'
-import { BottleneckSelector } from './BottleneckSelector'
-import { DeliverablePanel } from './DeliverablePanel'
 import { SolutionShortcuts } from './SolutionShortcuts'
 
 interface BottleneckSectionProps {

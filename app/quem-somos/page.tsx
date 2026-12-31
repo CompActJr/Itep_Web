@@ -1,18 +1,12 @@
 import { ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
-import {
-  AboutCollage,
-  AboutIntro,
-  CrewPhotos,
-  Differentials,
-  RecruitmentCard,
-  ValuesPanel,
-} from '@/components/about/About'
+import { RecruitmentCard } from '@/components/blocos/RecruitmentCard'
 import { Squiggle } from '@/components/brand/Squiggle'
 import { ProofSection } from '@/components/home/proof/ProofSection'
 import { CtaBand } from '@/components/layout/CtaBand'
 import { PageHero } from '@/components/layout/PageHero'
 import { SectionLink } from '@/components/layout/SectionLink'
+import { AboutCollage, AboutIntro, CrewPhotos, Differentials, ValuesPanel } from '@/components/quem-somos/About'
 import { buttonClass } from '@/components/ui/Button'
 import { getClientes, getHome, getQuemSomos, getSite } from '@/lib/content'
 import { resolverMetricas } from '@/lib/metricas'

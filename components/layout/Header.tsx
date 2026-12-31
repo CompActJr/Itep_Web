@@ -18,10 +18,10 @@ type HeaderProps = {
   readonly site: Pick<Site, 'navegacao' | 'menu' | 'contato' | 'mensagensWhatsapp'>
 }
 
-/** "Soluções" (/servicos) também fica marcado nas páginas de cada solução e de cada serviço. */
+/** "Soluções" (/solucoes) também fica marcado na página de cada solução. */
 function isCurrent(href: string, pathname: string): boolean {
   if (href.includes('#')) return false
-  if (href === ROTAS.servicos) return pathname.startsWith(ROTAS.servicos) || pathname.startsWith('/solucoes/')
+  if (href === ROTAS.solucoes) return pathname.startsWith(ROTAS.solucoes)
   return pathname === href
 }
 

@@ -18,6 +18,8 @@ import {
   gargaloSchema,
   type Home,
   homeSchema,
+  type MateriaisPagina,
+  materiaisPaginaSchema,
   type Material,
   materialSchema,
   type Membro,
@@ -47,7 +49,7 @@ import {
  * - "json" (padrão, Fase 1): arquivos de content/;
  * - "mongo" (Fase 2): coleções do MongoDB (lib/mongodb.ts), uma por tipo.
  *
- * Nas duas fontes o resultado passa pelo schema zod de lib/content/schemas.ts. Conteúdo inválido para o
+ * Nas duas fontes o resultado passa pelo schema zod de lib/content/schemas/. Conteúdo inválido para o
  * build com uma mensagem dizendo o arquivo (ou a coleção) e o campo.
  *
  * Qualquer página que use estas funções roda no Node (export const runtime = 'nodejs'), nunca no Edge.
@@ -100,6 +102,8 @@ export const getPoliticaPrivacidade = cache((): Promise<PoliticaPrivacidade> =>
   ler('politicaPrivacidade', politicaPrivacidadeSchema),
 )
 
+export const getMateriaisPagina = cache((): Promise<MateriaisPagina> => ler('materiaisPagina', materiaisPaginaSchema))
+
 // ---------------------------------------------------------------- listas
 
 export const getSolucoes = cache(() => lerLista<Solucao>('solucoes', solucaoSchema))
@@ -126,12 +130,12 @@ export const getServicosDaSolucao = cache(async (slugDaSolucao: string): Promise
   (await getServicos()).filter((item) => item.solucao === slugDaSolucao),
 )
 
-/** Gargalos que uma solução resolve (seção "O que muda na prática"). */
+/** Gargalos que uma solução resolve (linha de gargalos da página da solução). */
 export const getGargalosDaSolucao = cache(async (slugDaSolucao: string): Promise<readonly Gargalo[]> =>
   (await getGargalos()).filter((item) => item.solucao === slugDaSolucao),
 )
 
-/** Gargalos em que um serviço aparece (página do serviço). */
+/** Gargalos em que um serviço aparece (linha "Ajuda a resolver" do bloco do serviço). */
 export const getGargalosDoServico = cache(async (slugDoServico: string): Promise<readonly Gargalo[]> =>
   (await getGargalos()).filter((item) => item.servicos.includes(slugDoServico)),
 )

@@ -1,9 +1,9 @@
 import { ArrowLeft } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { MarkMedallion } from '@/components/blocos/MarkMedallion'
 import { PageHero } from '@/components/layout/PageHero'
-import { MarkMedallion } from '@/components/paginas/MarkMedallion'
-import { Shortcuts } from '@/components/paginas/Shortcuts'
+import { Shortcuts } from '@/components/nao-encontrada/Shortcuts'
 import { ButtonLink, buttonClass } from '@/components/ui/Button'
 import { getServicos, getSite, getSolucoes } from '@/lib/content'
 import { ROTAS } from '@/lib/rotas'
@@ -32,7 +32,7 @@ export default async function NotFound() {
             <ArrowLeft className="size-[18px]" aria-hidden="true" />
             {textos.voltar}
           </ButtonLink>
-          <Link href={ROTAS.servicos} className={buttonClass('ghost-dark', 'lg')}>
+          <Link href={ROTAS.solucoes} className={buttonClass('ghost-dark', 'lg')}>
             {textos.verSolucoes}
           </Link>
         </div>
