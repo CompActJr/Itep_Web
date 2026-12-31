@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import { z } from 'zod'
 import { getContato, getGargalos } from '@/lib/content'
+import { enviarPedidoDeContato } from '@/lib/email'
 import { criarSchemaContato, type RespostaFormulario } from '@/lib/formularios'
 
 // Lê o conteúdo (que na Fase 2 vem do MongoDB): sempre no runtime Node, nunca no Edge.
@@ -14,8 +15,8 @@ function gerarProtocolo(): string {
 /**
  * Recebe o formulário de diagnóstico/contato.
  *
- * Fase 1: só valida com o mesmo schema zod do formulário e responde OK. NADA é enviado nem guardado.
- * O ponto de integração (e-mail, CRM ou a coleção de leads da Fase 2) é o comentário "Integração" abaixo.
+ * Valida com o mesmo schema zod do formulário e envia o pedido por e-mail (lib/email.ts). Só responde OK se o
+ * serviço de e-mail aceitar; o pedido não fica guardado no site.
  */
 export async function POST(request: Request): Promise<Response> {
   let corpo: unknown
@@ -40,8 +41,21 @@ export async function POST(request: Request): Promise<Response> {
     )
   }
 
-  // Integração: aqui entra o envio do pedido (resultado.data) quando a ITEP decidir o destino.
-  // Até lá, não ligar este formulário a nenhum serviço de envio.
+  const pedido = resultado.data
+  const protocolo = gerarProtocolo()
+  // Sem correspondência na lista, só pode ser OUTRO_GARGALO: o schema já recusou qualquer outro valor
+  const rotuloDoGargalo =
+    gargalos.find((gargalo) => gargalo.slug === pedido.gargalo)?.rotulo ?? contato.formulario.outroDesafio
 
-  return Response.json({ ok: true, protocolo: gerarProtocolo() } satisfies RespostaFormulario)
+  try {
+    await enviarPedidoDeContato({ pedido, protocolo, rotuloDoGargalo })
+  } catch (erro) {
+    // O detalhe fica só no log do servidor; o visitante recebe a mensagem genérica do conteúdo
+    console.error(`Falha ao enviar o pedido ${protocolo}:`, erro)
+    return Response.json({ ok: false, erros: { envio: [contato.formulario.erroEnvio] } } satisfies RespostaFormulario, {
+      status: 502,
+    })
+  }
+
+  return Response.json({ ok: true, protocolo } satisfies RespostaFormulario)
 }

@@ -31,8 +31,8 @@ type Sucesso = { readonly protocolo: string; readonly pedido: PedidoDeContato }
 
 /**
  * Formulário de diagnóstico (Home, #diagnostico) e de contato (/contato).
- * Envia para /api/contato, que só valida com o mesmo schema e responde OK: nada é enviado nem guardado
- * ainda (ver README, "Formulários").
+ * Envia para /api/contato, que valida com o mesmo schema e manda o pedido por e-mail (ver README,
+ * "Formulários").
  */
 export function ContactForm({ textos, gargalos, labelledBy }: ContactFormProps) {
   const site = useSite()
