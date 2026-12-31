@@ -172,7 +172,7 @@ O formulário de diagnóstico (Home e Contato) envia para `app/api/contato/route
 pedido por e-mail pelo [Resend](https://resend.com) (`lib/email.ts`). Se o envio falhar, o visitante vê a mensagem de
 erro e o motivo fica no log do servidor. O pedido não fica guardado no site.
 
-Contra spam há um campo-armadilha invisível (`assunto`) e um limite de 5 envios a cada 10 minutos por IP
+Contra spam há um campo-armadilha invisível (`assunto`) e um limite de 20 envios a cada 10 minutos por IP
 (`lib/limite.ts`). O limite fica na memória de cada instância do servidor e depende de a hospedagem informar o IP real
 no `x-forwarded-for`; confira isso ao escolher a hospedagem.
 

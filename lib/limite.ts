@@ -8,7 +8,8 @@ import 'server-only'
  */
 
 const JANELA_MS = 10 * 60_000
-const MAXIMO_POR_JANELA = 5
+// Folgado de propósito: em CGNAT ou Wi-Fi compartilhado, várias pessoas saem pelo mesmo IP
+const MAXIMO_POR_JANELA = 20
 
 const envios = new Map<string, readonly number[]>()
 
