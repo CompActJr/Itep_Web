@@ -67,6 +67,7 @@ export function ContactForm({ textos, gargalos, labelledBy }: ContactFormProps) 
     gargalo,
     mensagem: '',
     consentimento: false,
+    assunto: '',
   })
 
   const {
@@ -129,6 +130,11 @@ export function ContactForm({ textos, gargalos, labelledBy }: ContactFormProps) 
       aria-labelledby={labelledBy}
       className="flex flex-col gap-5 rounded-[32px] bg-white p-[clamp(20px,3vw,36px)] shadow-[0_40px_80px_-48px_rgb(12_63_81/0.55)] ring-1 ring-line"
     >
+      {/* Campo-armadilha contra robôs: fora da tela, da tabulação e do leitor de tela (ver lib/formularios.ts) */}
+      <div aria-hidden="true" className="absolute -left-[9999px]">
+        <input type="text" tabIndex={-1} autoComplete="off" {...register('assunto')} />
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={campos.nome} error={errors.nome}>
           {(props) => <TextInput {...props} autoComplete="name" {...register('nome')} />}

@@ -24,6 +24,8 @@ export function criarSchemaContato(erros: FormularioContatoTextos['erros'], garg
     gargalo: z.string().refine((valor) => opcoes.has(valor), erros.gargalo),
     mensagem: z.string().trim().max(600, erros.mensagem),
     consentimento: z.boolean().refine((valor) => valor, erros.consentimento),
+    /** Campo-armadilha: invisível para as pessoas, só robô preenche. Quem recusa é a rota. */
+    assunto: z.string(),
   })
 }
 

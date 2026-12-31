@@ -76,6 +76,7 @@ lib/
   content/fonte-mongo.ts Fonte "mongo": lê o banco
   mongodb.ts            MongoClient reaproveitado (cache global no desenvolvimento)
   email.ts              Envio do pedido de contato pelo Resend
+  limite.ts             Limite de envios por IP (contra spam)
   formularios.ts        Schemas dos formulários (usados no navegador e na API)
   rotas.ts  text.ts  metricas.ts  catalogo.ts  seo.ts   Utilitários
 scripts/
@@ -170,6 +171,10 @@ a foto (vazio só se ela for decorativa).
 O formulário de diagnóstico (Home e Contato) envia para `app/api/contato/route.ts`, que valida com zod e manda o
 pedido por e-mail pelo [Resend](https://resend.com) (`lib/email.ts`). Se o envio falhar, o visitante vê a mensagem de
 erro e o motivo fica no log do servidor. O pedido não fica guardado no site.
+
+Contra spam há um campo-armadilha invisível (`assunto`) e um limite de 5 envios a cada 10 minutos por IP
+(`lib/limite.ts`). O limite fica na memória de cada instância do servidor e depende de a hospedagem informar o IP real
+no `x-forwarded-for`; confira isso ao escolher a hospedagem.
 
 Preencha no `.env.local` (e nas variáveis de ambiente da hospedagem) `RESEND_API_KEY`, `CONTATO_EMAIL_REMETENTE` e
 `CONTATO_EMAIL_DESTINO`. **Sem elas o formulário responde com erro.** Para testar sem domínio verificado, use
