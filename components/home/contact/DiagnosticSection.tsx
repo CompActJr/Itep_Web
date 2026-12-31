@@ -2,8 +2,8 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
+import { ContactForm } from '@/components/blocos/ContactForm'
 import { WhatsAppGlyph } from '@/components/brand/SocialIcons'
-import { ContactForm } from '@/components/contato/ContactForm'
 import { useSite } from '@/components/providers/SiteProvider'
 import { RichText } from '@/components/ui/RichText'
 import type { FormularioContatoTextos, Gargalo, Home, Imagem } from '@/lib/content/schemas'

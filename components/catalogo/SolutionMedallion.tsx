@@ -85,7 +85,7 @@ export function SolutionMedallion({ pillar, serviceCount, bottlenecks, servicosR
             transition={{ duration: 0.6, ease: EASE, delay: 0.7 + index * 0.15 }}
           >
             <motion.a
-              href="#o-que-muda"
+              href="#gargalos-da-solucao"
               className="flex items-center gap-2.5 rounded-full bg-white py-2 pr-4 pl-3 text-sm font-semibold text-petrol-900 shadow-[0_18px_40px_-20px_rgb(0_0_0/0.7)] transition-colors hover:bg-sky-100"
               {...float(1.2 + index * 0.8)}
             >

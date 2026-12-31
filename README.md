@@ -43,10 +43,10 @@ Na Fase 1 o `.env.local` só precisa de `CONTENT_SOURCE=json` (já vem assim). A
 app/                    Rotas do App Router (uma pasta por página)
   layout.tsx            Layout raiz: fontes, Header, Footer, metadados, runtime Node
   page.tsx              Home
-  servicos/page.tsx     Índice das soluções e serviços
-  servicos/[slug]/      Template único dos 19 serviços (rota dinâmica)
-  solucoes/[slug]/      Página de cada uma das 5 soluções
-  quem-somos/  portfolio/  contato/  processo-seletivo/  politica-de-privacidade/
+  solucoes/page.tsx     Índice das 5 soluções (primeiro nível do catálogo)
+  solucoes/[slug]/      Página de cada solução, com os serviços em blocos expansíveis (segundo nível)
+  servicos/             Só redirecionamentos 301 dos endereços antigos (/servicos e /servicos/<serviço>)
+  quem-somos/  portfolio/  contato/  processo-seletivo/  materiais/  politica-de-privacidade/
   not-found.tsx         Página não encontrada (404)
   api/contato/          Recebe o formulário de contato (só valida, ver "Formulários")
   api/materiais/        Recebe o pedido de material gratuito (só valida)
@@ -55,12 +55,21 @@ components/
   layout/               Header, Footer, PageHero (abertura das páginas), CtaBand (fechamento), ações flutuantes
   brand/                Logo, símbolo, rabiscos, ícones das soluções, moldura de foto
   ui/                   Botões, alternador de resumo, texto com negrito, selo de provisório
-  home/                 Seções da Home (hero, números, gargalos, como funciona, cases, materiais, formulário)
-  solucao/  paginas/  portfolio/  about/  contato/   Peças das demais páginas
+  blocos/               Peças usadas por 2 ou mais páginas (ver "Quem mexe onde")
+    gargalos/           Seletor e painel Antes/Depois dos gargalos, com os desenhos (Home, soluções e serviços)
+    ContactForm.tsx     Formulário de diagnóstico (Home e Contato)
+    RecruitmentCard.tsx Convite do Processo Seletivo (Quem somos e Processo Seletivo)
+    MarkMedallion.tsx  TextSections.tsx   Abertura e texto corrido das páginas institucionais
+  home/                 Seções que só a Home usa (hero, números, gargalos, como funciona, cases, formulário)
+  catalogo/             Catálogo: indice/ (/solucoes), solucao/ (/solucoes/[slug], com os blocos de serviço)
+                        e, na raiz, o que as duas dividem (medalhão, atalho do diagnóstico, pílulas de gargalo)
+  materiais/            Materiais gratuitos (lista, seção da Home, página /materiais e formulário de pedido)
+  quem-somos/  portfolio/  nao-encontrada/   Peças de cada uma dessas páginas
   providers/            Dados globais do site e o gargalo escolhido (componentes de cliente)
 content/                TODO o texto do site, um arquivo JSON por tipo (ver abaixo)
 lib/
-  content/schemas.ts    Um schema zod para cada tipo de conteúdo
+  content/schemas/      Schemas zod, um arquivo por área (catalogo.ts, home.ts, contato.ts...); importe sempre
+                        de `@/lib/content/schemas`. tipos.ts diz onde cada tipo mora (arquivo e coleção)
   content/index.ts      Funções de leitura (getServicos, getServicoBySlug, getSolucoes...)
   content/fonte-json.ts Fonte "json": lê content/
   content/fonte-mongo.ts Fonte "mongo": lê o banco
@@ -78,7 +87,7 @@ public/images/          Imagens da Fase 1 (clientes, fotos, equipe)
 
 1. **Nada de texto fixo nos componentes.** Todo texto e toda lista vem de `content/*.json`. Rótulos de botão,
    `aria-label`, mensagens de erro e textos alternativos também. A única exceção são os rótulos curtos _dentro_
-   dos desenhos dos gargalos (`components/home/bottlenecks/visuals/`), que fazem parte da ilustração como o
+   dos desenhos dos gargalos (`components/blocos/gargalos/visuals/`), que fazem parte da ilustração como o
    texto de uma imagem; a descrição acessível de cada desenho vem de `gargalos.json` (`visual`).
 2. **Páginas nunca leem JSON nem banco direto.** Sempre pelas funções de `lib/content`.
 3. **Toda rota que lê conteúdo roda no Node** (`export const runtime = 'nodejs'`), nunca no Edge: na Fase 2 ela
@@ -87,6 +96,24 @@ public/images/          Imagens da Fase 1 (clientes, fotos, equipe)
    espalhados pelos componentes.
 5. **Acessibilidade básica:** HTML semântico (`header`, `nav`, `main`, `section` com título), `alt` em toda
    imagem (vazio só em imagem decorativa), foco visível (já vem do tema, não remova o `outline`) e contraste AA.
+6. **Uma pasta por página.** O que só uma página usa fica em `components/<pasta da página>` e a página em `app/`
+   só busca os dados e monta as seções (sem seções inteiras escritas dentro do `page.tsx`). Peça usada por duas
+   ou mais páginas vai para `components/blocos/`, e quem mudar um bloco avisa no PR os donos das páginas que o usam.
+7. **Componentes recebem dados por props**, nunca chamam `lib/content` (exceto o `CtaBand`, que é igual em todas as
+   páginas). Assim, quando o conteúdo vier do MongoDB, só `lib/content` muda.
+
+### Quem mexe onde (S2)
+
+Cada pessoa trabalha nas suas pastas. Mexer na pasta de outra pessoa é combinado antes, para não dar conflito.
+
+| Quem      | Pastas e arquivos                                                                                                                                                                                                                 |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Luis      | `app/globals.css`, `components/ui`, `brand`, `layout`, `home`, `quem-somos`, `portfolio`; `app/page.tsx`, `app/quem-somos`, `app/portfolio`; schemas `home.ts`, `quem-somos.ts`, `portfolio.ts`                                   |
+| Guilherme | `app/api/`, `lib/formularios.ts`, `components/blocos/ContactForm.tsx`, `app/contato`; schema `contato.ts`; hospedagem e variáveis de ambiente                                                                                     |
+| Lenno     | `components/catalogo`, `materiais`, `app/solucoes`, `app/servicos` (redirecionamentos), `app/processo-seletivo`, `app/materiais`; schemas `catalogo.ts`, `materiais.ts`, `processo-seletivo.ts`; `lib/content` (leitura e fontes) |
+
+Arquivos de todos (mudança pequena e avisada no PR): `content/site.json`, `lib/content/schemas/comum.ts`,
+`lib/content/schemas/tipos.ts`, `lib/rotas.ts` e `components/blocos/`.
 
 ---
 
@@ -95,35 +122,37 @@ public/images/          Imagens da Fase 1 (clientes, fotos, equipe)
 Todo o conteúdo está em `content/`. Para mudar um texto: edite o JSON, rode `npm run content:check` e confira
 no `npm run dev`. Se o arquivo quebrar alguma regra, o check (e o build) dizem qual arquivo, qual campo e por quê.
 
-| Arquivo                                           | O que tem                                                                        | Onde aparece                               |
-| ------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------ |
-| `site.json`                                       | Nome, contato, endereço, redes, menu, rodapé, chamada final, textos de interface | Todas as páginas                           |
-| `home.json`                                       | Textos de cada seção da Home e as métricas                                       | Home (e números no Quem somos e Portfólio) |
-| `solucoes.json`                                   | As 5 soluções: nome, ícone, resumo, dores                                        | Serviços, páginas de solução, Home         |
-| `servicos.json`                                   | Os 19 serviços: nome, solução, resumo, ferramentas, descrição                    | Serviços, páginas de serviço               |
-| `catalogo.json`                                   | Textos fixos do índice, da página de solução e do template de serviço            | Serviços, soluções, serviços               |
-| `gargalos.json`                                   | Os 7 gargalos da Home: antes, depois, entregáveis                                | Home, soluções, serviços                   |
-| `quem-somos.json`                                 | Introdução, fotos, diferenciais, valores, convite do Processo Seletivo           | Quem somos                                 |
-| `portfolio.json`                                  | Textos da página Portfólio                                                       | Portfólio                                  |
-| `cases.json`, `depoimentos.json`, `clientes.json` | Cases, depoimentos e clientes (logos)                                            | Home, Portfólio                            |
-| `materiais.json`                                  | Materiais gratuitos                                                              | Home                                       |
-| `membros.json`                                    | Membros da equipe (vazio, página prevista na Fase 2)                             | Nenhuma ainda                              |
-| `contato.json`                                    | Página Contato e todos os textos do formulário (inclusive os erros)              | Contato e Home                             |
-| `processo-seletivo.json`                          | Página do Processo Seletivo                                                      | Processo Seletivo                          |
-| `politica-de-privacidade.json`                    | Política de Privacidade                                                          | Política de Privacidade                    |
+| Arquivo                                           | O que tem                                                                        | Onde aparece                                  |
+| ------------------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------- |
+| `site.json`                                       | Nome, contato, endereço, redes, menu, rodapé, chamada final, textos de interface | Todas as páginas                              |
+| `home.json`                                       | Textos de cada seção da Home e as métricas                                       | Home (e números no Quem somos e Portfólio)    |
+| `solucoes.json`                                   | As 5 soluções: nome, ícone, resumo, dores                                        | Índice das soluções, páginas de solução, Home |
+| `servicos.json`                                   | Os 19 serviços: nome, solução, resumo, ferramentas, descrição                    | Índice e blocos na página da solução          |
+| `catalogo.json`                                   | Textos fixos do índice, da página de solução e do bloco de serviço               | Índice e páginas de solução                   |
+| `gargalos.json`                                   | Os 7 gargalos da Home: antes, depois, entregáveis                                | Home (painel); pílulas no catálogo            |
+| `quem-somos.json`                                 | Introdução, fotos, diferenciais, valores, convite do Processo Seletivo           | Quem somos                                    |
+| `portfolio.json`                                  | Textos da página Portfólio                                                       | Portfólio                                     |
+| `cases.json`, `depoimentos.json`, `clientes.json` | Cases, depoimentos e clientes (logos)                                            | Home, Portfólio                               |
+| `materiais.json`                                  | Materiais e `linkDownload`                                                       | Home e Materiais                              |
+| `materiais-pagina.json`                           | Textos da página Materiais e aviso do formulário desligado                       | Home e Materiais                              |
+| `membros.json`                                    | Membros da equipe (vazio, página prevista na Fase 2)                             | Nenhuma ainda                                 |
+| `contato.json`                                    | Página Contato e todos os textos do formulário (inclusive os erros)              | Contato e Home                                |
+| `processo-seletivo.json`                          | Página do Processo Seletivo                                                      | Processo Seletivo                             |
+| `politica-de-privacidade.json`                    | Política de Privacidade                                                          | Política de Privacidade                       |
 
-**Regras dos dados** (os schemas em `lib/content/schemas.ts` garantem):
+**Regras dos dados** (os schemas em `lib/content/schemas/` garantem):
 
-- Todo item tem um `slug` único (letras minúsculas, números e hífens). O slug vira a URL (`/servicos/<slug>`) e é
-  a chave do banco na Fase 2: **mudar um slug muda o endereço da página**.
+- Todo item tem um `slug` único (letras minúsculas, números e hífens). O slug vira o endereço (`/solucoes/<slug>`
+  para soluções, `/solucoes/<solução>#<slug>` para serviços) e é a chave do banco na Fase 2: **mudar um slug muda o
+  endereço**. O slug de um serviço também não pode repetir um id fixo da página da solução (o check avisa).
 - Itens de lista têm `ordem` (número). A ordem na tela segue esse campo, não a posição no arquivo.
 - Referências usam o slug do outro item: `servicos.json > solucao`, `gargalos.json > servicos` etc.
 - `**texto**` vira negrito. `{chave}` é preenchido pelo site (ex.: `Ver os {n} serviços`): não apague as chaves.
 - `"provisorio": true` mostra o selo "Conteúdo provisório" na página. Troque para `false` quando a ITEP aprovar.
-- Novo serviço: adicione o item em `servicos.json` com um `slug` novo e a `solucao` certa. A página
-  `/servicos/<slug>` nasce sozinha, e o serviço aparece no índice e na página da solução.
+- Novo serviço: adicione o item em `servicos.json` com um `slug` novo e a `solucao` certa. Ele aparece no índice e
+  como bloco na página da solução, no endereço `/solucoes/<solução>#<slug>` (o bloco abre sozinho por esse link).
 - Descrição completa de um serviço: preencha `descricao` (parágrafos separados por uma linha em branco). Enquanto
-  for `null`, a página mostra o aviso de `catalogo.json > servico.descricaoPendente`.
+  for `null`, o bloco mostra o aviso de `catalogo.json > servico.descricaoPendente`. Nenhum código muda.
 
 ### Imagens
 
@@ -138,8 +167,13 @@ a foto (vazio só se ela for decorativa).
 
 O formulário de diagnóstico (Home e Contato) envia para `app/api/contato/route.ts`, e o de materiais para
 `app/api/materiais/route.ts`. **Na Fase 1 as duas rotas só validam com zod e respondem OK: nada é enviado nem
-guardado.** O visitante vê "Pedido recebido" e o pedido se perde. Não lance o site em produção assim: antes do ar,
-ligue a rota a um destino (e-mail, CRM ou a coleção de leads da Fase 2) no ponto marcado com "Integração".
+guardado.** No formulário de diagnóstico, o visitante vê "Pedido recebido" e o pedido se perde. O de materiais
+fica desabilitado, com aviso, enquanto `materiais-pagina.json > formularioConectado` for `false`. Não lance o
+site em produção assim: antes do ar, ligue a rota a um destino (e-mail, CRM ou a coleção de leads da Fase 2) no
+ponto marcado com "Integração".
+
+Os materiais estão como "Em breve" (`home.json > materiais.receber`) e sem `linkDownload`: os arquivos ainda não
+chegaram. Quando um material chegar, volte o rótulo do botão e preencha `linkDownload` ou ligue o formulário.
 
 ---
 

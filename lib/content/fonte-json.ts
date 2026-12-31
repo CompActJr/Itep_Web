@@ -5,6 +5,7 @@ import contato from '@/content/contato.json'
 import depoimentos from '@/content/depoimentos.json'
 import gargalos from '@/content/gargalos.json'
 import home from '@/content/home.json'
+import materiaisPagina from '@/content/materiais-pagina.json'
 import materiais from '@/content/materiais.json'
 import membros from '@/content/membros.json'
 import politicaPrivacidade from '@/content/politica-de-privacidade.json'
@@ -29,6 +30,7 @@ const ARQUIVOS: Readonly<Record<TipoDeConteudo, unknown>> = {
   contato,
   processoSeletivo,
   politicaPrivacidade,
+  materiaisPagina,
   solucoes,
   servicos,
   gargalos,

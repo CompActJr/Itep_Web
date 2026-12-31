@@ -5,10 +5,143 @@
     "descricao": "Faça parte da tripulação da ITEP Jr., empresa júnior de consultoria da UFSM."
   },
   "titulo": "Processo Seletivo",
-  "apoio": "Para estudantes da UFSM que querem levar consultoria a empresas reais desde a graduação.",
+  "apoio": "Para estudantes da UFSM que querem levar consultoria a empresas reais desde a graduação. A seleção acontece duas vezes por ano.",
   "acoes": {
-    "instagram": "Ver as datas no {usuario}",
+    "inscrever": "Fazer minha inscrição",
+    "instagram": "Acompanhar no {usuario}",
+    "etapas": "Como funciona",
     "valores": "Conhecer nossos valores"
+  },
+  "inscricoes": {
+    "situacao": "em-breve",
+    "formulario": null,
+    "periodo": null,
+    "encerramento": null,
+    "contagem": {
+      "dias": "Faltam {n} dias para se inscrever",
+      "umDia": "Falta 1 dia para se inscrever",
+      "hoje": "Último dia para se inscrever"
+    },
+    "rotuloPeriodo": "Período de inscrição",
+    "periodoPendente": "Em breve",
+    "estados": {
+      "em-breve": {
+        "selo": "Inscrições em breve",
+        "titulo": "A próxima edição vem aí",
+        "texto": "As datas saem no Instagram da ITEP Jr. e aqui nesta página."
+      },
+      "abertas": {
+        "selo": "Inscrições abertas",
+        "titulo": "Sua vaga na tripulação começa aqui",
+        "texto": "A inscrição é gratuita e feita por formulário on-line."
+      },
+      "encerradas": {
+        "selo": "Inscrições encerradas",
+        "titulo": "Esta edição já fechou",
+        "texto": "A seleção acontece duas vezes por ano. Acompanhe o Instagram para não perder a próxima."
+      }
+    }
+  },
+  "condicoes": {
+    "titulo": "Quem pode participar",
+    "provisorio": true,
+    "itens": [
+      {
+        "slug": "gratuito",
+        "ordem": 1,
+        "icone": "gratuito",
+        "titulo": "Inscrição gratuita",
+        "texto": "Não há taxa para se inscrever."
+      },
+      {
+        "slug": "todos-os-cursos",
+        "ordem": 2,
+        "icone": "cursos",
+        "titulo": "Todos os cursos",
+        "texto": "Aberto a estudantes de qualquer curso da UFSM."
+      },
+      {
+        "slug": "sem-pre-requisitos",
+        "ordem": 3,
+        "icone": "requisitos",
+        "titulo": "Sem pré-requisitos",
+        "texto": "Não há requisitos para se inscrever."
+      },
+      {
+        "slug": "suporte",
+        "ordem": 4,
+        "icone": "suporte",
+        "titulo": "Suporte no caminho",
+        "texto": "A equipe acompanha você durante todo o período."
+      }
+    ]
+  },
+  "motivos": {
+    "titulo": "Por que entrar",
+    "provisorio": true,
+    "itens": [
+      {
+        "slug": "projetos-reais",
+        "ordem": 1,
+        "titulo": "Projetos reais",
+        "texto": "Coloque a teoria em prática em consultorias para empresas de verdade."
+      },
+      {
+        "slug": "lideranca",
+        "ordem": 2,
+        "titulo": "Liderança e equipe",
+        "texto": "Desenvolva liderança e trabalho em equipe ao lado de um time que busca crescer junto."
+      },
+      {
+        "slug": "mercado",
+        "ordem": 3,
+        "titulo": "Saia na frente",
+        "texto": "Destaque-se no mercado antes mesmo de se formar."
+      }
+    ]
+  },
+  "etapas": {
+    "titulo": "Como funciona",
+    "provisorio": true,
+    "itens": [
+      {
+        "slug": "inscricao",
+        "ordem": 1,
+        "titulo": "Inscrição",
+        "texto": "Preencha o formulário on-line dentro do período de inscrições."
+      }
+    ],
+    "aviso": "As próximas etapas e o cronograma serão divulgados em breve."
+  },
+  "perguntas": {
+    "titulo": "Perguntas frequentes",
+    "provisorio": true,
+    "itens": [
+      {
+        "slug": "quando",
+        "ordem": 1,
+        "pergunta": "Quando abrem as inscrições?",
+        "resposta": "A seleção acontece duas vezes por ano. Em 2026, as inscrições foram de 02/03 a 14/03 e de 03/08 a 15/08. As datas da próxima edição saem no Instagram."
+      },
+      {
+        "slug": "outro-curso",
+        "ordem": 2,
+        "pergunta": "Posso participar mesmo sem ser da Engenharia de Produção?",
+        "resposta": "Sim. A seleção é aberta a estudantes de todos os cursos da UFSM."
+      },
+      {
+        "slug": "experiencia",
+        "ordem": 3,
+        "pergunta": "Preciso ter experiência?",
+        "resposta": "Não. Não há pré-requisitos para se inscrever."
+      },
+      {
+        "slug": "onde",
+        "ordem": 4,
+        "pergunta": "Onde posso conhecer a ITEP Jr.?",
+        "resposta": "Na sala da ITEP Jr., no Prédio 9F da UFSM, térreo, ao lado do RU2."
+      }
+    ]
   },
   "convite": {
     "publico": "Para estudantes da UFSM",
@@ -16,28 +149,5 @@
     "lema": "Foguete",
     "lemaDestaque": "não tem ré."
   },
-  "provisorio": true,
-  "secoes": [
-    {
-      "slug": "quem-pode",
-      "ordem": 1,
-      "titulo": "Quem pode participar",
-      "texto": "Estudantes da UFSM. Requisitos por curso e semestre a confirmar com a ITEP Jr.",
-      "provisorio": true
-    },
-    {
-      "slug": "etapas",
-      "ordem": 2,
-      "titulo": "Etapas e cronograma",
-      "texto": "As etapas e as datas de cada edição são divulgadas no Instagram da ITEP Jr. Esta seção recebe o cronograma oficial quando a ITEP enviar.",
-      "provisorio": true
-    },
-    {
-      "slug": "por-que",
-      "ordem": 3,
-      "titulo": "Por que entrar",
-      "texto": "Experiência prática em projetos de consultoria para empresas reais, com o respaldo da UFSM.",
-      "provisorio": true
-    }
-  ]
+  "provisorio": true
 }
